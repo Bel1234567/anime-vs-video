@@ -1,10 +1,10 @@
-# Kai vs Nyx · First to three
+# Kai vs Nyx · The endless gap
 
-A 96-second narrated fight in a single full-screen Three.js scene. The 32 shots total 2,880 frames at 30 fps. Remotion exports a vertical 1080 × 1920 H.264 MP4 with AAC sound. The edit includes brief flashes, grayscale sequences and camera shake.
+A 96-second, 1080 × 1920 cartoon fight with 2,880 frames at 30 fps. Two original SVG fighters share a Three.js meadow. The cut includes rapid punches, brief black-and-white flashes, camera shake and lightning.
 
-## Run it
+## Preview and export
 
-Use Node.js 22 or 24, npm and a WebGL 2 capable browser. The fonts and 32 mixed WAVs are bundled.
+Use Node.js 22 or 24, npm and a WebGL 2 browser. The repository includes the rendered speech clips and word timings. You only need Python for audio changes.
 
 ```sh
 npm ci
@@ -14,47 +14,43 @@ npm run build
 npm run render
 ```
 
-In Studio select **Versus**. The still goes to `out/poster.png`. Build checks the timeline, audio and TypeScript and bundles the project into `build/`. Render writes `out/versus.mp4`. Both output directories are ignored by Git.
+Select **Versus** in Remotion Studio. The still command creates `out/poster.png`. Build checks the script, audio, captions and TypeScript before bundling into `build/`. Render writes `out/versus.mp4` with H.264 picture and AAC sound. Generated exports stay out of Git.
 
-Still and render use `--gl=angle-egl` for WebGL on Linux with EGL. On systems without EGL, change both script flags to `--gl=swangle` for SwiftShader. The CLI can download Chrome Headless Shell. To use a local Chromium installation on Linux, run `npm run render -- --browser-executable=/usr/bin/chromium --concurrency=2`. For a quick test, append `--frames=0-89` to render only the opening three seconds to the same output path.
+The CLI can download its browser. For an existing Chromium installation on Linux, use `npm run render -- --browser-executable=/usr/bin/chromium --concurrency=1`. The still and render commands use EGL. On machines without EGL, change the two `--gl=angle-egl` flags in package.json to `--gl=swangle` for SwiftShader.
 
-## Story
+## Edit the story
 
-| Seconds | Location and action |
+[src/timeline.json](src/timeline.json) holds 32 beats. [src/story.ts](src/story.ts) sums their frame counts. Keep the total at 2,880 to maintain the runtime.
+
+| Time | Action |
 | --- | --- |
-| 0–12 | Field introductions and the opening dash |
-| 12–24 | Strike range, evasion and Nyx’s first point |
-| 24–36 | Canyon defense and a blocked exit |
-| 36–48 | Kai counters to tie the score |
-| 48–60 | A feint gives Nyx a 2–1 lead |
-| 60–72 | Kai expands his attack radius to equalize |
-| 72–84 | Energy clash and a frozen instant |
-| 84–96 | The final jump, knockback and Nyx’s 3–2 victory |
+| 0–12 s | Kai keeps his hands in his pockets as Nyx tests the barrier. |
+| 12–24 s | A close-up reveals the air gap. |
+| 24–36 s | The stone bell flashback and blueprint explain the internal pulse. |
+| 36–48 s | Nyx lands the pulse. Kai pulls his hands free and equalizes. |
+| 48–60 s | Red and blue orbs merge into a purple blast. |
+| 60–72 s | Three damaged pillars reveal the path. Nyx ties the score as her timer runs down. |
+| 72–84 s | Nyx recognizes the hand sign and interrupts it. |
+| 84–96 s | A giant fist sends Kai across the rocks. Nyx wins 3–2. |
 
-## Edit the fight
+Each beat has a positive integer `frames`, a `scene`, two pose fields (`kai` and `nyx`), an `effect`, clean `narration` and optional `ttsText`. See [scripts/check-audio.mjs](scripts/check-audio.mjs) for accepted values. The seven poses are `idle_pockets`, `hands_out`, `gatling_fists`, `stretched_hit`, `laughing`, `hand_sign` and `knocked_back`.
 
-[src/timeline.json](src/timeline.json) is an ordered array. [src/story.ts](src/story.ts) accumulates the frame counts for both animation and audio. Keep their sum at 2,880 for this cut.
+[src/Fighter.tsx](src/Fighter.tsx) draws the characters, faces, steam and gloves. [src/Stage.tsx](src/Stage.tsx) draws the field and scenery. [src/Effects.tsx](src/Effects.tsx) contains the cutaways, orbs, pillar damage and impact rays. [src/index.tsx](src/index.tsx) choreographs each exchange, the camera crops, scorch marks, timer and captions. If you reorder the second half, review the scorch and timer boundaries in that file.
 
-- **scene** selects `field`, `canyon`, `void` or `clash`.
-- **camera** selects `wide_establishing`, `close_up`, `dynamic_push`, `low_angle_clash`, `cutaway_diagram` or `shake`. Set **focus** to `A` for Kai or `B` for Nyx in close-ups, and `both` for paired shots.
-- **fighterA** and **fighterB** each have a **position** and **to** in world units [x, y, z]. The arena floor is y = 0 and positive z points toward the main camera. Set **scale** above zero and **aura** to `none`, `ember` or `violet`. Choose a **pose** from `stance`, `dash`, `strike`, `block`, `beam_or_orb`, `impact_knockback` and `defeated`.
-- **effect** accepts `none`, `grayscale_flash`, `purple_burst`, `shockwave`, `giant_impact` or `diagram_overlay`. Pair the last one with the cutaway camera and a **diagram** of `reach`, `wall`, `feint` or `radius`.
-- **score** is [Kai, Nyx]. **caption** contains one to three uppercase words. **narration** is the clean script. Optional **ttsText** overrides only the spoken pronunciation.
+## Regenerate speech and timed captions
 
-[src/Stage.tsx](src/Stage.tsx) sets the camera position, target and FOV for each frame. It also controls environment geometry, travel and hit-stop. [src/Fighter.tsx](src/Fighter.tsx) animates the joints, scarf, hair and energy. [src/index.tsx](src/index.tsx) mounts the ThreeCanvas, tactical overlays, scoreboard and audio sequences.
-
-## Regenerate local narration
-
-For regeneration, install FFmpeg on PATH and set up Python 3.12 once. On macOS or Linux run the following from the project root.
+Install FFmpeg on PATH and use Python 3.12. Run these commands from the repository root on Linux or macOS.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install piper-tts==1.3.0 numpy
+python -m pip install piper-tts==1.3.0 pocketsphinx==5.0.4 numpy
 python -m piper.download_voices --download-dir .voices en_US-joe-medium
 npm run audio
 ```
 
-After setup, activate the environment and run `npm run audio` whenever you change timing, shot order, caption, camera, effect or speech. Commit the generated WAV files and cue manifest with the timeline. [Piper Joe](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/joe/medium/MODEL_CARD) runs locally. FFmpeg fits speech without shifting pitch. Shorten any line that needs more than 1.5× speed.
+After setup, activate the environment and run `npm run audio` after changing speech, effects, timing or order. Commit the resulting `public/audio/*.wav` and `src/cues.json` with the script. The model stays local.
 
-[scripts/audio.py](scripts/audio.py) mixes bass impacts, filtered air and a pulsing tone with the narration. Each 24 kHz mono clip contains 800 samples per frame and starts at the shot’s first frame. Preview, render and build check the clips and timeline before starting.
+[Before mixing](scripts/audio.py), Piper reads `ttsText` when supplied and otherwise reads `narration`. Keep one spoken token per written token. For instance, write “Nyx wins” and speak “Nicks wins”. Hyphenate multi-part pronunciations. Use words known to PocketSphinx’s English dictionary. Write numbers as words. Shorten lines that need over 1.5× speed.
+
+PocketSphinx aligns the spoken transcript to the tempo-adjusted voice. Word starts are rounded to local frames and very short words may share a cue with one neighbor. On-screen text always comes from narration. The final mix adds filtered air, bass transients and rising energy tones. Each 24 kHz mono WAV contains exactly 800 samples per video frame.

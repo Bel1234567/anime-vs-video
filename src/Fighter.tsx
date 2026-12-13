@@ -1,358 +1,293 @@
 import type { Beat } from "./story";
-export type Vec = [number, number, number];
-type PartProps = {
-  at: Vec;
-  size: Vec;
-  c: string;
-  rot?: Vec;
-  shape?: "box" | "gem" | "spike";
-  lit?: boolean;
-};
-export function Part({
-  at,
-  size,
-  c,
-  rot,
-  shape = "box",
-  lit = false,
-}: PartProps) {
+const ink = "#100f1b";
+const violet = "#713ada",
+  red = "#f23e25";
+export function Fist({
+  color = violet,
+  grab = false,
+}: {
+  color?: string;
+  grab?: boolean;
+}) {
   return (
-    <mesh position={at} scale={size} rotation={rot}>
-      {shape === "box" ? (
-        <boxGeometry />
-      ) : shape === "gem" ? (
-        <dodecahedronGeometry args={[0.5]} />
-      ) : (
-        <coneGeometry args={[0.5, 1, 5]} />
-      )}
-      {lit ? (
-        <meshBasicMaterial color={c} />
-      ) : (
-        <meshLambertMaterial flatShading color={c} />
-      )}
-    </mesh>
+    <g stroke={ink} strokeWidth={7} strokeLinejoin="round" fill={color}>
+      <path d="M-68 -36L-16 -59L40 -51L62 -17L53 32L14 54L-55 35Z" />
+      <path fill="#291833" d="M-60 5L45 -2L47 29L10 48L-50 30Z" />
+      {[0, 1, 2, 3].map((i) => (
+        <rect
+          key={i}
+          x={10}
+          y={-51 + i * 23}
+          width={grab ? 76 : 53}
+          height="26"
+          rx="12"
+          transform={`rotate(${grab ? (i - 2) * 9 : 0} 14 0)`}
+        />
+      ))}
+      <path d="M-43 -25Q-18 -66 16 -46L42 -27Q46 -2 10 -11L-4 -15L-17 7" />
+      <path stroke="white" strokeWidth="5" d="M-44 -20L-24 -39M31 -40L46 -38" />
+    </g>
   );
 }
-export const gold = "#ffb12b",
-  purple = "#bf79ff";
-const ink = "#17182e",
-  slate = "#383850";
-export function Fighter({
-  spec,
-  nyx,
-  pos,
-  t,
-  f,
-}: {
-  spec: Beat["fighterA"];
-  nyx: boolean;
-  pos: Vec;
-  t: number;
-  f: number;
-}) {
-  const { pose, aura, scale } = spec;
-  const run = pose === "dash",
-    hit = pose === "impact_knockback",
-    down = pose === "defeated",
-    guard = pose === "block",
-    cast = pose === "beam_or_orb";
-  const punch = pose === "strike" ? Math.exp(-3.2 * t) : 0;
-  const stride = Math.sin(f * 0.45),
-    breath = Math.sin(f * 0.14);
-  const lean = down
-    ? 0
-    : hit
-      ? -0.7 * Math.sin(t * 2.5)
-      : run
-        ? 0.65
-        : guard
-          ? 0.28
-          : cast
-            ? -0.14
-            : 0.1 + 0.32 * punch;
-  const hot = nyx ? purple : gold,
-    cloth = nyx ? "#7335d6" : "#f14020",
-    hair = nyx ? "#eee3ff" : "#262035";
-  const facing = nyx ? -1 : 1;
-  const height = down
-    ? 0.33
-    : hit
-      ? 1.02 + 0.6 * Math.sin(Math.PI * t)
-      : run
-        ? 0.83 + 0.09 * Math.abs(stride)
-        : guard
-          ? 0.86
-          : 0.99 + 0.026 * breath;
+export function Steam({ f }: { f: number }) {
   return (
-    <group position={pos} scale={scale}>
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.014, 0]}
-        scale={[0.86, 0.44, 1]}
-      >
-        <circleGeometry args={[1, 24]} />
-        <meshBasicMaterial
-          color="#100e23"
-          transparent
-          opacity={hit ? 0.22 : 0.52}
-        />
-      </mesh>
-      <group rotation={[0, facing * (run ? 1.42 : 1.12 + 0.21 * punch), 0]}>
-        {aura !== "none" &&
-          Array.from({ length: 10 }, (_, i) => {
-            const y = (i * 0.67 + f * 0.057) % 2.6;
-            return (
-              <Part
-                key={i}
-                at={[
-                  Math.cos(i * 2.4) * 0.66,
-                  y,
-                  -0.44 + Math.sin(i * 2.4) * 0.39,
-                ]}
-                size={[0.055, 0.24 + 0.4 * (1 - y / 2.6), 0.055]}
-                rot={[-(run ? 1.18 : 0.2), 0, 0]}
-                shape="spike"
-                c={aura === "ember" ? gold : purple}
-                lit
-              />
-            );
-          })}
-        <group position={[0, height, 0]} rotation={[down ? -1.53 : 0, 0, 0]}>
-          {[-1, 1].map((side) => {
-            const bend = down
-              ? 0.1
-              : run
-                ? 0.83 + 0.45 * side * stride
-                : guard
-                  ? 0.86
-                  : 0.46;
-            const kick = down
-              ? 0
-              : hit
-                ? -0.74
-                : run
-                  ? side * stride * 0.94 - 0.36
-                  : side * 0.47 - bend * 0.5;
-            return (
-              <group
-                key={side}
-                position={[0.16 * side, 0, 0]}
-                rotation={[kick, 0, 0.16 * side]}
-              >
-                <Part
-                  at={[0, -0.25, 0]}
-                  size={[0.34, 0.63, 0.39]}
-                  c={slate}
-                  shape="gem"
-                />
-                <group position={[0, -0.48, 0]} rotation={[bend, 0, 0]}>
-                  <Part at={[0, -0.2, 0]} size={[0.235, 0.46, 0.244]} c={ink} />
-                  <Part
-                    at={[0, -0.13, 0.09]}
-                    size={[0.25, 0.09, 0.115]}
-                    c={cloth}
-                  />
-                  <Part
-                    at={[0, -0.435, 0.071]}
-                    size={[0.27, 0.185, 0.41]}
-                    c={ink}
-                  />
-                </group>
-              </group>
-            );
-          })}
-          <group rotation={[lean, facing * (0.24 - 0.52 * punch), 0]}>
-            <Part
-              at={[0, 0.41, 0]}
-              size={[0.92, 1.19, 0.61]}
-              c={nyx ? "#312750" : "#34334b"}
-              shape="gem"
-            />
-            <Part at={[0, 0.1, 0]} size={[0.66, 0.17, 0.51]} c={cloth} />
-            <Part
-              at={[0, 0.55, 0.26]}
-              size={[0.19, 0.19, 0.065]}
-              c={hot}
-              rot={[0, 0, 0.785]}
-              lit
-            />
-            {/* Scarf tails trail the torso, oscillating independently. */}
-            {[0, 1].map((i) => (
-              <group
-                key={i}
-                position={[0, 0.88, -0.2]}
-                rotation={[0.22 + i * 0.29 - 0.14 * breath - lean, i * 0.35, 0]}
-              >
-                <Part at={[0, 0, -0.59]} size={[0.21, 0.07, 1.25]} c={cloth} />
-                <Part
-                  at={[0, 0.05, -1.31]}
-                  size={[0.18, 0.05, 0.38]}
-                  rot={[0.31 + 0.22 * stride, 0, 0]}
-                  c={hot}
-                />
-              </group>
-            ))}
-            <group
-              position={[0, 1.22, 0]}
-              rotation={[
-                -lean * 0.74 + (guard ? 0.22 : 0),
-                -facing * 0.29,
-                hit ? 0.22 : 0,
-              ]}
-            >
-              <Part
-                at={[0, 0, 0]}
-                size={[0.88, 0.95, 0.87]}
-                c="#ffbc8a"
-                shape="gem"
-              />
-              <Part
-                at={[0, -0.145, 0.19]}
-                size={[0.85, 0.52, 0.61]}
-                c={ink}
-                shape="gem"
-              />
-              <Part
-                at={[0, -0.36, 0]}
-                size={[0.91, 0.36, 0.88]}
-                c={cloth}
-                shape="gem"
-              />
-              <Part
-                at={[0, 0.235, -0.08]}
-                size={[1, 0.76, 1]}
-                c={hair}
-                shape="gem"
-              />
-              {Array.from({ length: 9 }, (_, i) => (
-                <Part
-                  key={i}
-                  shape="spike"
-                  at={[
-                    0.33 * Math.cos(i * 2.4),
-                    0.44 + 0.08 * Math.sin(i),
-                    0.31 * Math.sin(i * 2.4) - 0.15,
-                  ]}
-                  size={[0.42, nyx ? 0.53 : 0.72, 0.44]}
-                  rot={[-0.48 - 0.07 * breath, 0, -0.52 * Math.cos(i * 2.4)]}
-                  c={hair}
-                />
-              ))}
-              {nyx && (
-                <Part
-                  shape="spike"
-                  at={[0, -0.04, -0.63]}
-                  size={[0.55, 1.48, 0.56]}
-                  rot={[2.54 + 0.13 * breath, 0, 0]}
-                  c="#cab3ff"
-                />
-              )}
-              {[-1, 1].map((side) => (
-                <group
-                  key={side}
-                  position={[side * 0.166, 0.058, 0.384]}
-                  rotation={[
-                    0,
-                    side * 0.33,
-                    side * (hit ? -0.18 : 0.17 + punch * 0.1),
-                  ]}
-                >
-                  <Part at={[0, 0, 0]} size={[0.29, 0.138, 0.075]} c={ink} />
-                  <Part
-                    at={[0, -0.013, 0.042]}
-                    size={[0.206, hit || down ? 0.012 : 0.061, 0.02]}
-                    c={cast ? "white" : hot}
-                    lit
-                  />
-                  <Part
-                    at={[side * 0.16, 0.11, -0.11]}
-                    size={[0.14, 0.48, 0.21]}
-                    shape="spike"
-                    rot={[0.24, 0, 3.06]}
-                    c={hair}
-                  />
-                </group>
-              ))}
-            </group>
-            {[-1, 1].map((side) => {
-              const lead = side === -facing;
-              const thrust = lead ? punch : 0;
-              const swing = cast
-                ? -1.52
-                : guard
-                  ? -0.94
-                  : hit
-                    ? 0.95
-                    : run
-                      ? side * stride * 1.24
-                      : (lead ? -0.57 : -0.16) - thrust * 1.4;
-              const elbow = cast
-                ? -0.3
-                : guard
-                  ? -1.88
-                  : hit
-                    ? -0.25
-                    : run
-                      ? -1.03
-                      : -1.38 * (1 - thrust);
-              return (
-                <group
-                  key={side}
-                  position={[side * 0.4, 0.69, 0]}
-                  rotation={[swing, 0, side * 0.14]}
-                >
-                  <Part
-                    at={[0, 0, 0]}
-                    size={[0.47, 0.44, 0.47]}
-                    c={cloth}
-                    shape="gem"
-                  />
-                  <Part
-                    at={[0, -0.24, 0]}
-                    size={[0.236, 0.48, 0.25]}
-                    c={slate}
-                  />
-                  <group position={[0, -0.43, 0]} rotation={[elbow, 0, 0]}>
-                    <Part at={[0, -0.2, 0]} size={[0.28, 0.38, 0.29]} c={ink} />
-                    <Part
-                      at={[0, -0.31, 0]}
-                      size={[0.3, 0.086, 0.3]}
-                      c={hot}
-                      lit
-                    />
-                    <Part
-                      at={[0, -0.48, 0]}
-                      size={[0.405, 0.44, 0.42]}
-                      c={cloth}
-                      shape="gem"
-                    />
-                  </group>
-                </group>
-              );
-            })}
-          </group>
-        </group>
-        {cast && (
-          <group
-            position={[0, 1.69, 1.05]}
-            scale={0.58 + 0.21 * t + 0.035 * stride}
+    <g fill="white" stroke="#d3ceff" strokeWidth="4">
+      {Array.from({ length: 10 }, (_, i) => {
+        const u = (f * 0.017 + i * 0.17) % 1;
+        return (
+          <g
+            key={i}
+            opacity={Math.sin(u * Math.PI)}
+            transform={`translate(${(i % 2 ? 1 : -1) * (115 + 45 * u) + 25 * Math.sin(7 * u)} ${-220 - 560 * u}) scale(${0.25 + u})`}
           >
-            <Part at={[0, 0, 0]} size={[1, 1, 1]} shape="gem" c="#fffada" lit />
-            {[0, 1, 2].map((i) => (
-              <mesh key={i} rotation={[i + f * 0.062, i * 2 + 0.04 * f, 0]}>
-                <torusGeometry args={[0.61, 0.048, 5, 28]} />
-                <meshBasicMaterial color={hot} />
-              </mesh>
-            ))}
-          </group>
+            <path d="M-14 50Q-5 22 -30 13C-84 0 -46 -52 -22 -38C-5 -94 75 -56 48 -11Q87 12 24 21Z" />
+            <path
+              fill="none"
+              d="M-35 0Q-3 15 16 -9Q31 -34 1 -29Q-14 -24 2 -16"
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+// Local origin sits between the boots. Both rigs face right before mirroring.
+export function Fighter({
+  nyx = false,
+  pose,
+  f,
+  t,
+  draw = 1,
+  charging = false,
+}: {
+  nyx?: boolean;
+  pose: Beat["kai"];
+  f: number;
+  t: number;
+  draw?: number;
+  charging?: boolean;
+}) {
+  const skin = nyx ? "#b9613c" : "#ffb373",
+    shadow = nyx ? "#80384a" : "#da6542";
+  const cloth = nyx ? violet : red,
+    trim = nyx ? "#4bf2da" : "#ffd138";
+  const laugh = pose === "laughing",
+    hurt = pose === "knocked_back",
+    sign = pose === "hand_sign",
+    reach = pose === "stretched_hit" || pose === "gatling_fists";
+  const wave = Math.sin(f * 0.18),
+    bounce = laugh ? Math.abs(Math.sin(f * 0.39)) * 33 : 7 * wave;
+  const pocket = pose === "idle_pockets";
+  const tilt = hurt
+    ? -27
+    : reach
+      ? 10 + 4 * Math.sin(f * 0.4)
+      : sign
+        ? 5
+        : laugh
+          ? -9
+          : wave * 2;
+  function arm(far: boolean) {
+    const side = far ? 1 : -1;
+    const endX = pocket
+      ? side * 56
+      : sign
+        ? 124
+        : reach && !far
+          ? 108
+          : far
+            ? 162
+            : -146;
+    const endY = pocket
+      ? -239
+      : sign
+        ? -437
+        : reach
+          ? -389
+          : laugh
+            ? -365
+            : -304 + wave * 15;
+    const x =
+      side * 56 + (endX - side * 56) * draw + (charging ? side * 56 : 0);
+    const y =
+      -239 +
+      (endY + 239) * draw -
+      88 * Math.sin(draw * Math.PI) -
+      (charging ? 215 : 0);
+    const d = `M${side * 73} -411 Q${side * 175} ${pocket ? -310 : -360} ${x} ${y}`;
+    return (
+      <g>
+        {[ink, cloth].map((c, i) => (
+          <path
+            key={c}
+            d={d}
+            stroke={c}
+            strokeWidth={i ? 62 : 83}
+            fill="none"
+            strokeLinecap="round"
+          />
+        ))}
+        <g transform={`translate(${x} ${y})`}>
+          {pocket ? (
+            <path d={`M${-side * 44} -37l${side * 75} 45`} strokeWidth={17} />
+          ) : sign ? (
+            <g
+              transform={`rotate(${far ? 25 : -6 - (1 - t) * 30})`}
+              fill={skin}
+            >
+              <path d="M-36 21L-45 -10L-24 -25L-16 -97Q-6 -113 4 -95L5 -42L20 -78Q36 -86 36 -63L26 -12L35 16L15 38L-26 31Z" />
+              <path fill="none" d="M-28 -10L6 -17L16 9L-9 18" />
+            </g>
+          ) : (
+            <g transform={`scale(${0.65 * draw}) rotate(${far ? -35 : -80})`}>
+              <Fist color={cloth} />
+            </g>
+          )}
+        </g>
+      </g>
+    );
+  }
+  return (
+    <g
+      stroke={ink}
+      strokeWidth={10}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      fill={skin}
+    >
+      {nyx && <Steam f={f} />}
+      {[-1, 1].map((side) => (
+        <g
+          key={side}
+          transform={`translate(${side * 51} -222) rotate(${-side * (12 + (hurt ? 23 : 0))})`}
+        >
+          <path
+            fill={nyx ? "#342248" : "#243452"}
+            d="M-53 -9L54 -14L64 96L39 128L38 200L-35 200L-41 134L-61 103Z"
+          />
+          <path fill={cloth} d="M-41 158H40L60 198L86 206L88 232H-51Z" />
+          <path d="M-46 219H83" stroke="white" strokeWidth="10" />
+          <path fill={trim} d="M-42 123L40 113L38 139L-41 149Z" />
+        </g>
+      ))}
+      <g transform={`translate(0 ${-bounce}) rotate(${tilt} 0 -240)`}>
+        {nyx && (
+          <g transform={`rotate(${wave * 10} -84 -656)`}>
+            <path
+              fill="#432469"
+              d="M-71 -689Q-249 -782 -211 -572Q-172 -414 -264 -373Q-39 -389 -126 -619L-51 -601Z"
+            />
+            <path fill={trim} d="M-125 -707L-69 -681L-98 -619L-153 -652Z" />
+          </g>
         )}
-        {guard && (
-          <mesh position={[0, 1.67, 0.86]} rotation={[0, 0, f * 0.03]}>
-            <torusGeometry args={[0.68, 0.037, 5, 6]} />
-            <meshBasicMaterial color={hot} />
-          </mesh>
-        )}
-      </group>
-    </group>
+        {arm(true)}
+        <path
+          fill={cloth}
+          d="M-100 -426Q-32 -490 88 -437L104 -301L125 -190L20 -207L-5 -251L-18 -201L-125 -169L-87 -318Z"
+        />
+        <path fill={ink} d="M-47 -426L52 -309L88 -438L53 -222L13 -221Z" />
+        <path fill={trim} d="M-103 -273L100 -286L109 -245L-109 -228Z" />
+        <path
+          fill={trim}
+          d={`M-32 -470L-228 ${-454 + wave * 26}L-188 -428L-259 -413L-43 -414Z`}
+        />
+        <path fill={trim} d="M-120 -478L93 -487L109 -410L-73 -390Z" />
+        {arm(false)}
+        <g
+          transform={`translate(0 -568) rotate(${laugh ? -15 : hurt ? -12 : sign ? 9 : -3})`}
+        >
+          <path d="M-123 -60Q32 -203 122 -69L125 30L153 52L122 61Q116 152 16 143L-77 96Z" />
+          <path
+            fill={shadow}
+            stroke="none"
+            d="M-91 27L-46 -25L-26 69L50 139L19 137L-76 89Z"
+          />
+          <path d="M-81 24C-145 -39 -172 68 -85 78" />
+          <path fill="none" d="M-118 35L-98 47" />
+          {nyx ? (
+            <>
+              <path
+                fill="#40265f"
+                d="M-104 31Q-201 -45 -115 -136Q-112 -219 -15 -184Q85 -215 145 -113Q187 -89 149 -54Q95 -40 62 -97Q48 -24 -46 -11L-26 -63L-94 61Z"
+              />
+              <path
+                fill="#9151ea"
+                stroke="none"
+                d="M-132 -54Q-88 -172 -14 -150Q83 -181 123 -97L67 -123L52 -88L-10 -112L-60 -68L-51 -120Z"
+              />
+              <circle cx="-106" cy="79" r="14" fill={trim} />
+            </>
+          ) : (
+            <>
+              <path
+                fill={ink}
+                d="M-90 59L-132 -5L-187 -19L-137 -55L-211 -129L-102 -101L-132 -195L-37 -143L-24 -223L32 -155L125 -195L98 -131L185 -132L122 -54L44 -77L-29 -16L-20 -70Z"
+              />
+              <path
+                fill="#414368"
+                stroke="none"
+                d="M-138 -91L-48 -74L-85 -143L-4 -94L5 -146L30 -111L82 -148L55 -94L-6 -90L-95 -38Z"
+              />
+              <path fill={trim} d="M-138 -52L-57 -66L-82 -27L-135 -15Z" />
+            </>
+          )}
+          {[-1, 1].map((side) => (
+            <g
+              key={side}
+              transform={`translate(${side === 1 ? 99 : 12} 14) scale(${side === 1 ? 0.54 : 1} 1)`}
+            >
+              {laugh || hurt ? (
+                <path
+                  d={
+                    hurt
+                      ? "M-30 -13L24 18M-30 18L24 -13"
+                      : "M-36 13Q-4 -34 34 7"
+                  }
+                  fill="none"
+                />
+              ) : (
+                <>
+                  <path fill="white" d="M-46 -25L41 -8Q19 55 -24 21Z" />
+                  <ellipse fill={ink} cx="17" cy="6" rx="12" ry="19" />
+                  <circle stroke="none" fill="white" cx="21" cy="0" r="5" />
+                  <path
+                    strokeWidth="14"
+                    d={pocket ? "M-40 -38L30 -32" : "M-43 -54L33 -25"}
+                  />
+                </>
+              )}
+            </g>
+          ))}
+          {laugh ? (
+            <>
+              <path
+                fill="#451a34"
+                d="M-28 63Q43 80 105 51Q97 130 47 129Q-9 126 -28 63Z"
+              />
+              <path
+                fill="white"
+                d="M-26 64Q38 81 105 52L92 79Q41 102 -12 86Z"
+              />
+              <path
+                fill="#ff6c77"
+                stroke="none"
+                d="M14 110Q57 87 75 113Q47 137 14 110Z"
+              />
+            </>
+          ) : (
+            <path
+              fill={hurt || reach ? "white" : "none"}
+              d={
+                hurt || reach
+                  ? "M22 83L100 72L92 97L30 104Z"
+                  : pocket
+                    ? "M31 80Q60 99 93 74"
+                    : "M39 86L94 77"
+              }
+            />
+          )}
+        </g>
+      </g>
+    </g>
   );
 }

@@ -1,5 +1,7 @@
 """Build one frame-aligned mono WAV per timeline entry. Run from repo root."""
 import json
+import re
+from pocketsphinx import Decoder
 import subprocess
 import wave
 from pathlib import Path
@@ -40,26 +42,58 @@ def speech(voice, line, samples):
     return np.pad(x, (0, samples - len(x)))
 
 
+def captions(decoder, audio, text, spoken):
+    """Align clean words against the final tempo-adjusted voice, before SFX."""
+    words = text.upper().split()
+    tokens = spoken.lower().split()
+    if len(words) != len(tokens):
+        raise ValueError("Use hyphens for multi-part pronunciation overrides")
+    phones = [re.findall("[a-z']+", token) for token in tokens]
+    transcript = " ".join(piece for parts in phones for piece in parts)
+    pcm = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-i", "-",
+        "-ar", "16000", "-f", "s16le", "-"
+    ], input=audio.astype("<f4").tobytes())
+    decoder.set_align_text(transcript)
+    decoder.start_utt()
+    decoder.process_raw(pcm, full_utt=True)
+    decoder.end_utt()
+    segments = [seg for seg in decoder.seg() if seg.word not in ("<sil>", "<s>", "</s>", "[NOISE]")]
+    if len(segments) != len(transcript.split()):
+        raise ValueError(f"Check pronunciation and dictionary for {spoken}")
+    starts = []
+    offset = 0
+    for parts in phones:
+        starts.append(round(segments[offset].start_frame * FPS / 100))
+        offset += len(parts)
+    starts[0] = 0
+    cues = []
+    for i, (word, start) in enumerate(zip(words, starts)):
+        if (cues and start - cues[-1]["from"] < 6 and
+                " " not in cues[-1]["text"] and len(cues[-1]["text"] + word) < 13):
+            cues[-1]["text"] += " " + word
+        else:
+            cues.append(dict(text=word, **{"from": start}))
+    return cues
+
+
 def effects(shot, index, samples):
     t = np.arange(samples) / RATE
-    rng = np.random.default_rng(index)
-    noise = rng.standard_normal(samples)
+    noise = np.random.default_rng(index).standard_normal(samples)
     fx = shot["effect"]
+    air = np.convolve(noise, np.ones(12) / 12, mode="same")
     mix = np.zeros(samples)
-    if fx in ("shockwave", "giant_impact", "grayscale_flash"):
-        # Drum drop with a short noisy attack. Stronger at peak zoom.
-        strength = 0.22 if fx == "giant_impact" else 0.15
-        phase = 2 * np.pi * (54 * t + 4 * (1 - np.exp(-32 * t)))
-        mix += strength * (np.sin(phase) + 0.35 * np.sin(2 * phase)) * np.exp(-7 * t)
-        mix += 0.052 * noise * np.exp(-48 * t)
-    if fx != "none" or shot["camera"] == "dynamic_push":
-        # Filtered air sweeps into the next cut.
-        air = np.convolve(noise, np.ones(12) / 12, mode="same")
-        remaining = t
-        mix += 0.12 * air * np.exp(-((remaining - 0.09) / 0.085) ** 2)
-    if fx == "purple_burst":
-        swell = np.sin(np.pi * t / t[-1]) ** 2
-        mix += 0.023 * swell * (np.sin(2*np.pi*110*t) + np.sin(2*np.pi*113*t))
+    if fx in ("rush", "draw", "drop", "steam"):
+        for i in range(6 if fx == "rush" else 1):
+            mix += 0.10 * air * np.exp(-((t - 0.17 - i * 0.27) / 0.13) ** 2)
+    if fx in ("crack", "blast", "rubble", "pulse", "drop"):
+        u = np.maximum(0, t - (shot["frames"] / FPS * 0.65 if fx == "drop" else 0))
+        phase = 2 * np.pi * (49 * u + 4 * (1 - np.exp(-32 * u)))
+        mix += 0.18 * np.sin(phase) * np.exp(-6 * u)
+        mix += 0.067 * noise * np.exp(-42 * u) * (u > 0)
+    if fx in ("fusion", "charge", "blast", "barrier"):
+        swell = np.sin(np.pi * t / t[-1])
+        mix += 0.035 * swell * np.sin(2*np.pi*(96*t+33*t*t))
     return mix
 
 
@@ -67,13 +101,16 @@ def main():
     shots = json.loads(Path("src/timeline.json").read_text())
     voice = PiperVoice.load(MODEL)
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    decoder = Decoder(loglevel="ERROR")
     cues = []
     for index, shot in enumerate(shots):
         line = shot.get("ttsText", shot["narration"])
         if not shot["narration"].strip() or not line.strip():
             raise ValueError(f"Empty narration or ttsText at beat {index}")
         samples = shot["frames"] * RATE // FPS
-        mix = speech(voice, line, samples) + effects(shot, index, samples)
+        vocal = speech(voice, line, samples)
+        words = captions(decoder, vocal, shot["narration"], line)
+        mix = vocal + effects(shot, index, samples)
         mix[:72] *= np.linspace(0, 1, 72)
         mix[-480:] *= np.linspace(1, 0, 480)
         mix *= min(1, 0.88 / np.max(abs(mix)))
@@ -81,8 +118,8 @@ def main():
             wav.setparams((1, 2, RATE, samples, "NONE", "NONE"))
             wav.writeframes((mix * 32767).astype("<i2").tobytes())
         print(index, line)
-        cues.append([shot["caption"], shot["frames"], shot["effect"], shot["camera"], line])
-    (OUTPUT / "cues.json").write_text(json.dumps(cues) + "\n")
+        cues.append(dict(frames=shot["frames"], effect=shot["effect"], line=line, words=words))
+    Path("src/cues.json").write_text(json.dumps(cues, indent=2) + "\n")
 
 
 if __name__ == "__main__":
