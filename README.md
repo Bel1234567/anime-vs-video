@@ -1,6 +1,21 @@
 # Kai vs Nyx
 
-A silent, vertical anime-style matchup built with Remotion and React. The **Versus** composition is 1080 × 1920 at 30 fps. Twelve shots cover a face-off, four comparisons, a tiebreak and a winner in 15 seconds. The sample includes brief high-contrast flashes and camera shake.
+A silent, vertical anime-style matchup built with Remotion and React. The **Versus** composition is 1080 × 1920 at 30 fps. The 96-second cut has 44 shots across six acts. It includes brief high-contrast flashes and camera shake.
+
+## Act guide
+
+Blank lines in the timeline separate the acts. Frame numbers below include the first and last frame of each act.
+
+| Time | Frames | Act | Beats |
+| --- | --- | --- | --- |
+| 0–12 s | 0–359 | Matchup and stakes | 4 |
+| 12–30 s | 360–899 | Opening blitz and speed clash | 9 |
+| 30–48 s | 900–1439 | Defense and tactics | 8 |
+| 48–68 s | 1440–2039 | Transformation and power surge | 9 |
+| 68–88 s | 2040–2639 | Final clash | 11 |
+| 88–96 s | 2640–2879 | Verdict and outro | 3 |
+
+The original [15-second prototype](https://github.com/Bel1234567/anime-vs-video/tree/e90356d501f0c2c838250a57a04a50a2820e16f3) is available in Git history.
 
 ## Run locally
 
@@ -31,7 +46,7 @@ Change the ordered array in [src/timeline.json](src/timeline.json). Each item st
 }
 ```
 
-- **frames** is a positive whole number. The composition duration is their sum. For a 96-second edit, add or extend shots until they total **2,880 frames**. No code change is needed.
+- **frames** is a positive whole number. The composition duration is their sum. Keep the sum at **2,880 frames** for 96 seconds. Each beat in this cut runs 45–105 frames (1.5–3.5 seconds).
 - **view** selects `split`, `kai` or `nyx`.
 - **caption** is the centered headline. **label** is the smaller gold tag. Both display in uppercase. Keep the text short and check the first frame of each shot for the largest type. Scores are written into labels by hand.
 - **zoom** sets the final camera scale. Use 1 for no sustained zoom. Each shot begins with a short punch-in.
