@@ -1,0 +1,24 @@
+{
+  "name": "versus-motion",
+  "private": true,
+  "scripts": {
+    "preview": "remotion studio src/index.tsx",
+    "build": "tsc --noEmit && remotion bundle src/index.tsx",
+    "render": "remotion render src/index.tsx Versus out/versus.mp4",
+    "still": "remotion still src/index.tsx Versus out/poster.png --frame=20"
+  },
+  "dependencies": {
+    "@fontsource/anton": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {"frames":60, "view":"split", "caption":"VS", "label":"Face off", "zoom":1.12, "effects":["aura"]},
+  {"frames":30, "view":"split", "caption":"Strength", "label":"Round 01", "zoom":1.24, "effects":["shake","haki"]},
+  {"frames":45, "view":"kai", "caption":"Kai", "label":"Strength  /  1 – 0", "zoom":1.14, "effects":["flash","shake","haki"]},
+  {"frames":30, "view":"split", "caption":"Speed", "label":"Round 02", "zoom":1.2, "effects":["haki"]},
+  {"frames":45, "view":"nyx", "caption":"Nyx", "label":"Speed  /  1 – 1", "zoom":1.21, "effects":["flash","aura","shake"]},
+  {"frames":30, "view":"split", "caption":"Battle IQ", "label":"Round 03", "zoom":1.14, "effects":["aura"]},
+  {"frames":45, "view":"kai", "caption":"Kai", "label":"Battle IQ  /  2 – 1", "zoom":1.24, "effects":["shake","haki"]},
+  {"frames":30, "view":"split", "caption":"Power", "label":"Round 04", "zoom":1.18, "effects":["shake","aura"]},
+  {"frames":45, "view":"nyx", "caption":"Nyx", "label":"Power  /  2 – 2", "zoom":1.17, "effects":["aura","haki"]},
+  {"frames":30, "view":"split", "caption":"Haki", "label":"Tiebreak", "zoom":1.28, "effects":["shake","haki","flash"]},
+  {"frames":60, "view":"nyx", "caption":"Nyx", "label":"Winner  /  2 – 3", "zoom":1.13, "effects":["aura","haki","shake"]}
+]
