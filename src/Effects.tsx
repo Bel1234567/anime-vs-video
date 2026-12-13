@@ -1,4 +1,3 @@
-import { Fist, Fighter } from "./Fighter";
 const ink = "#100e1b";
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -47,210 +46,137 @@ export function Orb({
     </g>
   );
 }
-export function Magic({
-  scene,
-  f,
-  t,
-}: {
-  scene: string;
-  f: number;
-  t: number;
-}) {
-  const join = scene === "fuse" ? Math.max(0, 1 - t * 1.8) : 1;
-  const blast = scene === "blast";
+export function Aura({ f, color }: { f: number; color: string }) {
   return (
-    <>
-      {scene === "ruins" && (
-        <g stroke="#442942" strokeWidth="9">
-          {[2, 1, 0].map((i) => (
-            <g
-              key={i}
-              transform={`translate(${437 + i * (100 - t * 79)} ${835 - i * 27}) scale(${1 - i * 0.18})`}
-            >
-              <path
-                fill="#eed2a0"
-                fillRule="evenodd"
-                d="M-184 -624H184V556H-184Z M-139 6L-113 -94L-23 -143L67 -123L135 -48L126 69L38 140L-94 112Z"
-              />
-              <path fill="#927163" d="M184 -624L254 -650V516L184 556Z" />
-              <path
-                d="M-221 -690H217V-593H-221ZM-210 492H218V600H-210Z"
-                fill="#ffecb9"
-              />
-              <path
-                d="M-113 -94L-146 -186L-121 -214L-161 -389M126 69L83 199L148 241L110 356M67 -123L44 -243L105 -284"
-                fill="none"
-              />
-            </g>
-          ))}
-          {range(19).map((i) => (
-            <path
-              key={i}
-              fill="#7d6678"
-              d="M-22 -12L19 -19L27 12L2 23Z"
-              transform={`translate(${540 + Math.sin(i) * t * 880} ${860 + Math.cos(i) * 650 * t + 410 * t * t}) rotate(${i + f * 7})`}
-            />
-          ))}
-        </g>
-      )}
-      {["orbs", "fuse"].includes(scene) &&
-        join > 0 &&
-        [-1, 1].map((side) => (
-          <Orb
-            key={side}
-            x={540 + side * 247 * join}
-            y={380 + side * Math.sin(f * 0.12) * 32 * join}
-            hue={side < 0 ? "#ff1843" : "#1369ff"}
-            r={87 + 10 * Math.sin(f * 0.29)}
+    <g>
+      {[1, 0.83, 0.71].map((size, i) => (
+        <g
+          key={i}
+          transform={`translate(0 -440) scale(${size + Math.sin(f * 0.24 + i) * 0.04})`}
+        >
+          <path
+            d="M0 475Q-314 411 -258 42L-216 129Q-286 -61 -174 -377L-131 -205L-17 -565L80 -278L141 -421Q236 -260 213 -7L263 -102Q312 433 0 475Z"
+            stroke={i ? "white" : color}
+            strokeWidth="7"
+            fill={color}
+            opacity={0.27 + i * 0.16}
           />
-        ))}
-      {join === 0 && <Orb x={540} y={333} r={104 + t * 45} hue="#9520ff" />}
-      {blast && (
-        <g transform={`translate(298 865) scale(${Math.min(1, f / 12)} 1)`}>
-          {[420, 310, 235, 155].map((width, i) => (
-            <path
-              key={i}
-              d="M0 0L1130 -180"
-              stroke={["#9136ff66", "#7316ff", "#ea77ff", "white"][i]}
-              strokeWidth={width}
-            />
-          ))}
-          <Orb x={0} y={0} hue="#ac20ff" r={153 + 12 * Math.sin(f * 0.44)} />
         </g>
-      )}
-    </>
+      ))}
+      {range(20).map((i) => {
+        const u = (i * 0.13 + f * 0.023) % 1;
+        return (
+          <path
+            key={i}
+            d="M0 0l-11 74 19 -26Z"
+            fill="white"
+            opacity={Math.sin(u * Math.PI)}
+            transform={`translate(${Math.sin(i * 22.65 + u) * 245} ${-110 - u * 933}) rotate(${12 * Math.sin(i)})`}
+          />
+        );
+      })}
+    </g>
   );
 }
-export function Cutaway({
-  scene,
-  f,
-  t,
-  inside,
-}: {
-  scene: string;
-  f: number;
-  t: number;
-  inside: boolean;
-}) {
+export function Wave({ f, x, y }: { f: number; x: number; y: number }) {
+  if (f < 0 || f > 36) return null;
   return (
-    <>
+    <g transform={`translate(${x} ${y})`} opacity={(1 - f / 37) ** 1.5}>
+      {[0, 1, 2].map((i) => (
+        <ellipse
+          key={i}
+          rx={80 + f * 41 + i * 40}
+          ry={80 + f * (i === 1 ? 9 : 28) + i * 30}
+          fill="none"
+          stroke={i === 1 ? "#44ffee" : "white"}
+          strokeWidth={i === 1 ? 36 : 12}
+        />
+      ))}
+      {range(30).map((i) => (
+        <path
+          key={i}
+          transform={`rotate(${i * 12}) translate(${(f + 3) * (11 + (i % 6) * 5)} 0)`}
+          fill={i % 3 ? "#fffcd0" : "#e36c29"}
+          d="M0 0L-90 -18L-32 12Z"
+        />
+      ))}
+    </g>
+  );
+}
+export function Diagram({ scene, t }: { scene: string; t: number }) {
+  const win = scene === "mapwin",
+    rule = scene === "rule";
+  const shift = win || scene === "slide" ? Math.min(1, t * 1.6) * 350 : 0;
+  return (
+    <g>
       <rect width="1080" height="1920" fill="#101c39" />
       {range(32).map((i) => (
         <path
           key={i}
           stroke="#21365a"
-          strokeWidth={2}
+          strokeWidth="2"
           d={`M0 ${i * 64}h1080M${i * 64} 0v1920`}
         />
       ))}
-      {scene === "memory" ? (
-        <g transform="rotate(-5 540 850)">
-          <rect
-            x="38"
-            y="278"
-            width="1004"
-            height="1020"
-            fill="#ffdb7c"
-            stroke="white"
-            strokeWidth={22}
+      <text
+        x="540"
+        y="451"
+        fill="#81ffff"
+        fontSize="72"
+        textAnchor="middle"
+        letterSpacing="6"
+      >
+        {win ? "REPLAY" : rule ? "THE BOUNDARY" : "SIDE VIEW"}
+      </text>
+      <rect x="61" width="958" y="1050" height="92" fill="#99503d" />
+      <g transform={`translate(${-shift} 0)`}>
+        <path
+          d="M146 909H886V1008H146Z"
+          fill="#466594"
+          stroke="white"
+          strokeWidth="9"
+        />
+        <rect x="153" y="914" width="110" height="40" fill="#fff" />
+        {range(9).map((i) => (
+          <circle
+            key={i}
+            cx={189 + i * 79}
+            cy="1029"
+            r="21"
+            stroke="#9ebbd6"
+            fill="#263961"
+            strokeWidth="4"
           />
+        ))}
+        <circle cx="345" cy="850" r="41" fill="#24f8d3" />
+        <path
+          d="M327 849l15 15 26 -31"
+          fill="none"
+          stroke={ink}
+          strokeWidth="8"
+        />
+      </g>
+      {win || rule ? (
+        <g
+          transform={`translate(${rule ? 716 + t * 243 : 737} ${win ? 1005 - 305 * (1 - Math.min(1, t * 1.18) ** 3) : 854 + 151 * Math.max(0, (t - 0.7) / 0.3)})`}
+        >
+          <circle r="44" fill="#ff774c" />
           <path
-            fill="#f29b53"
-            d="M560 790L58 362L58 424ZM560 790L1025 300L1025 433ZM560 790L1025 900L1025 1058ZM560 790L140 1286H345Z"
-          />
-          <text x="103" y="402" fontSize="74" fill={ink}>
-            WANO • KAIDO
-          </text>
-          <g transform="translate(283 1190) scale(.84)">
-            <Fighter f={f} pose="hands_out" luffy t={t} />
-          </g>
-          <g
-            transform={`translate(${747 + t * 29} 803) rotate(${Math.sin(f * 0.23) * 3})`}
-            stroke={ink}
+            stroke="white"
+            d="M-19 -19L19 19M19 -19L-19 19"
             strokeWidth="9"
-            strokeLinejoin="round"
-          >
-            <path
-              fill="#382642"
-              d="M-144 -231Q-244 -23 -208 373H223Q237 -79 133 -229Z"
-            />
-            <path
-              fill="#ca824f"
-              d="M-199 -54Q-160 -207 0 -142Q216 -217 186 29L132 173H-121Z"
-            />
-            <path
-              fill="#784265"
-              d="M-164 138H165L215 344H13L0 231L-7 344H-209Z"
-            />
-            <path
-              fill="#dad1ae"
-              d="M-88 -221Q-226 -193 -233 -356Q-162 -271 -59 -306ZM91 -222Q233 -193 229 -356Q165 -267 59 -306Z"
-            />
-            <path
-              fill="#c58049"
-              d="M-103 -229Q-97 -360 87 -289L115 -193L49 -127H-61Z"
-            />
-            <path
-              d="M-92 -239L-24 -215M71 -238L18 -211M-7 -189Q-101 -220 -136 -86Q-51 -171 -7 -159Q54 -201 142 -79Q112 -219 -7 -189"
-              fill="#241d2a"
-            />
-            <path
-              stroke="#ebc49e"
-              fill="none"
-              d="M66 -94q26 44 53 0q26 44 53 0M41 -55q26 44 53 0q26 44 53 0M65 -16q26 44 53 0q26 44 53 0"
-            />
-            <Orb x={-41} y={-15} r={26 + 57 * t} hue="#e92b3d" />
-          </g>
+          />
         </g>
       ) : (
-        <>
-          <text
-            x="540"
-            y="398"
-            textAnchor="middle"
-            fill="#85f6ff"
-            fontSize="63"
-            letterSpacing="6"
-          >
-            {inside ? "INTERNAL PULSE" : "SURFACE CONTACT"}
-          </text>
-          <rect
-            x="497"
-            y="520"
-            width="394"
-            height="583"
-            rx="29"
-            fill="#204c76"
-            stroke="#8ae9ff"
-            strokeWidth="10"
-          />
-          <path d="M491 500V1124" stroke="#fff" strokeWidth="16" />
-          <g
-            transform={`translate(${inside ? 339 : 65 + 272 * Math.min(1, t * 2)} 809) scale(2)`}
-          >
-            <Fist />
-          </g>
-          {inside && (
-            <>
-              <path
-                d="M406 810H723"
-                stroke="white"
-                strokeWidth="9"
-                strokeDasharray="20 17"
-                strokeDashoffset={-f * 5}
-              />
-              <Orb x={687} y={812} hue="#bc45ff" r={40 + 68 * t} />
-              <path
-                d="M709 725L748 687L699 615L771 521M726 878L768 931L690 970L717 1108"
-                fill="none"
-                stroke="#92ffff"
-                strokeWidth={14}
-                opacity={t}
-              />
-            </>
-          )}
-        </>
+        <path
+          d={
+            scene === "slide"
+              ? "M936 731H440V642L275 775L440 908V819H936Z"
+              : "M551 651V796H480L580 893L680 796H609V651Z"
+          }
+          fill="#ffbd52"
+        />
       )}
-    </>
+    </g>
   );
 }

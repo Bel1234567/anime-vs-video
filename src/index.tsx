@@ -11,288 +11,241 @@ import "@fontsource/montserrat/latin-900.css";
 import "@fontsource/anton/latin-400.css";
 import { Img } from "remotion";
 import { beats, duration, type Beat } from "./story";
-import { Fist, Fighter } from "./Fighter";
-import { Cutaway, Impact, Magic, Orb, range } from "./Effects";
+import { Fighter } from "./Fighter";
+import { Aura, Diagram, Wave, Impact, Orb, range } from "./Effects";
 import cues from "./cues.json";
-
 const ease = (u: number) => 1 - (1 - Math.max(0, Math.min(1, u))) ** 3;
-function Exchange({ shot, t, f }: { shot: Beat; t: number; f: number }) {
-  const { scene, effect } = shot;
-  const grab = scene === "grab",
-    gap = scene === "gap",
-    flight = scene === "flight";
-  const giant = scene === "giant" || scene === "fall",
-    charge = scene === "orbs" || scene === "fuse";
-  const volley = shot.luffy === "gatling_fists";
-  const gojo = shot.gojo === "knocked_back";
-  const x = grab
-    ? 312 + 200 * ease((t - 0.3) * 1.5)
-    : flight
-      ? 930 - 1200 * t
-      : giant
-        ? 401
-        : charge
-          ? 540
-          : scene === "blast"
-            ? 119
-            : grab || scene === "sign"
-              ? 312
-              : scene === "win" || scene === "luffy" || scene === "future"
-                ? -600
-                : 253;
-  const y = flight ? 1180 - 340 * Math.abs(Math.sin(t * 10)) * (1 - t) : 1250;
-  const ny =
-    scene === "repel"
-      ? 740 + 780 * ease(t)
-      : scene === "win"
-        ? 530
-        : giant
-          ? 905
-          : volley
-            ? 856 - 68 * ease(t * 2)
-            : 832;
-  const [cx, cy, z] =
-    scene === "future"
-      ? [ny - 20, 693, 3.5 + t * 1.4]
-      : scene === "vista"
-        ? [540, 830 - 20 * t, 0.74 + t * 0.41]
-        : scene === "eyes"
-          ? [260, 740, 1.55 + t * 0.25]
-          : scene === "fingers"
-            ? [490, 762, 5.2 + t]
-            : scene === "gojo"
-              ? [258, 815, 1.7 + t * 0.45]
-              : scene === "luffy" || scene === "win"
-                ? [ny, 821, 1.72 + t * 0.41]
-                : gap
-                  ? [404, 739, 1.72 + t * 0.72]
-                  : scene === "sign" || grab
-                    ? [510, 843, 1.59 + t * 0.45]
-                    : scene === "rush"
-                      ? [518, 826, 1.16 + t * 0.22]
-                      : giant
-                        ? [543, 760, 0.89 + t * 0.09]
-                        : charge
-                          ? [530, 848, 1 + t * 0.26]
-                          : [540, 913, 1 + t * 0.091];
-  const fall = scene === "fall";
-  const drop = fall ? Math.min(1, (t / 0.65) ** 3) : 0;
+function Arena({
+  shot,
+  f,
+  t,
+  impact,
+}: {
+  shot: Beat;
+  f: number;
+  t: number;
+  impact: number;
+}) {
+  const { scene, act } = shot;
+  const clash = scene === "clash",
+    smash = scene === "smash",
+    shift = scene === "shift",
+    land = scene === "land",
+    low = scene === "low",
+    volley = scene === "volley";
+  const after = land || scene === "verdict" || scene === "win";
+  const punch =
+    clash || smash ? ease((t - 0.45) * 5) * (1 - ease((t - 0.76) * 4)) : 0;
+  const rush = Math.sin(Math.PI * ((t * 6) % 1)) ** 4;
+  const slide = after ? 1 : shift ? ease(t * 1.35) : 0;
+  const drift = scene === "tile" && act === 2 ? ease(t * 2) : Number(act > 2);
+  const platform = -411 * slide - 38 * drift;
+  // Positions are boot anchors in the 1080-wide arena before camera tracking.
+  type Pair = [number, number];
+  const jump = Math.sin(t * Math.PI);
+  const flintTracks: Record<string, Pair> = {
+    dash: [92 + 390 * ease(t), 1200 - 135 * jump],
+    volley: [264 + 60 * rush, 1200],
+    low: [195 + 250 * ease(t), 1200],
+    clash: [182, 1200],
+    back: [356 - 179 * t, 1200],
+    recoil: [312 - 161 * ease(t), 1200],
+    dodge: [155 + 710 * ease(t), 1200],
+    smash: [860, 1200],
+    blast: [930, 1375],
+    shift: [891 - 579 * ease(t), 1200 - 393 * jump],
+    win: [309, 1200],
+    tile: [275 - 38 * drift, 1200],
+  };
+  const [x, y] = flintTracks[scene] ?? [act >= 4 && !after ? 178 : 275, 1200];
+  const atlasTracks: Record<string, Pair> = {
+    back: [870 - t * 218, 1200],
+    leap: [704 - 194 * t, 1200 - 339 * ease(t)],
+    dodge: [510 - 61 * t, 861 + 71 * t],
+    smash: [449 + 91 * punch, 932 + 238 * punch],
+    blast: [452, 918],
+    shift: [480 + t * 289, 940 - 109 * jump],
+    land: [940 - 136 * t, 940 + 470 * Math.min(1, (t / 0.65) ** 2)],
+    clash: [898, 1200],
+    volley: [807, 1200],
+  };
+  const [bx, by] = atlasTracks[scene] ?? [
+    act >= 4 && !after ? 686 : 804,
+    after ? 1410 : 1200,
+  ];
+  const tile = scene === "tile";
+  type Camera = [number, number, number];
+  const closeUp: Camera = [x, 739, 1.69 + 0.35 * t];
+  const cameras: Record<string, Camera> = {
+    flint: closeUp,
+    win: closeUp,
+    atlas: [bx, 718, 1.74 + 0.42 * t],
+    tile: [183, 1140, 2.27 + t * 0.62],
+    verdict: [679, 1297, 1.68 + t * 0.37],
+    charge: [x + 78, 795, 1.06 + 0.36 * t],
+    blast: [773, 1045, 1.35 + t * 0.09],
+    low: [521, 956, 1.31 + 0.25 * t],
+    clash: [540, 808, 1.07 + 0.34 * punch],
+    wide: [540, 849, 0.86 + 0.19 * t],
+    smash: [590, 821, 1 + 0.12 * punch],
+  };
+  const [cx, cy, z] = cameras[scene] ?? [540, 859, 1 + 0.08 * t];
+  const debrisTime =
+    smash || land ? Math.max(0, impact / (shot.frames * 0.35)) : t;
   const shake =
-    effect === "crack"
-      ? Math.exp(-f / 11)
-      : fall && drop === 1
-        ? Math.exp(-(f - shot.frames * 0.65) / 13)
-        : 0;
-  const draw = effect === "draw" ? ease((f - 15) / 19) : 1;
+    impact >= 0 ? Math.exp(-impact / 11) * 32 : shift ? 9 * (1 - t) : 0;
+  const reverse = smash || scene === "blast";
+  const heroReverse = smash || shift || scene === "blast";
+  const flintAura =
+    shot.flint === "power" || (act === 4 && clash) || scene === "win";
+  const flashX = smash ? 660 : land ? bx : 540;
+  const flashY = smash ? 1148 : land ? 1400 : 800;
   return (
     <g
-      transform={`translate(${540 + shake * 32 * Math.sin(f * 16)} ${913 + shake * 29 * Math.cos(f * 8)}) scale(${z}) translate(${-cx} ${-cy})`}
+      transform={`translate(${540 + Math.sin(f * 11) * shake} ${890 + Math.cos(f * 21) * shake}) scale(${z}) translate(${-cx} ${-cy})`}
     >
-      <ellipse cx={x} cy="1252" rx="214" ry="42" fill="#26393955" />
-      <g
-        transform={`translate(${x} ${y}) rotate(${flight ? -35 - 365 * t : gojo ? -44 * ease(t * 3) : 0} 0 -320) scale(${giant ? 0.72 : 1})`}
-      >
-        <Fighter
-          charging={charge}
-          draw={draw}
-          pose={draw === 0 ? "idle_pockets" : shot.gojo}
-          f={f}
-          t={t}
+      <ellipse cx="540" cy="1448" rx="960" ry="172" fill="#9c704d" />
+      <ellipse cx="465" cy="1410" rx="713" ry="112" fill="#54374477" />
+      <g transform={`translate(${platform} 0)`}>
+        <path
+          d="M78 1266H1002L980 1412H102Z"
+          stroke="#392e48"
+          strokeWidth="10"
+          fill="#766481"
         />
-      </g>
-      {!flight && !charge && scene !== "fingers" && scene !== "gojo" && (
-        <>
-          <ellipse cx={ny} cy="1252" rx="203" ry="44" fill="#26393955" />
-          <g
-            transform={`translate(${ny} ${scene === "repel" ? 1250 - 320 * Math.sin(t * Math.PI) : 1250}) rotate(${scene === "repel" ? 280 * t : 0} 0 -290) scale(-1 ${scene === "blast" ? 0.55 : 1})`}
-          >
-            <Fighter pose={shot.luffy} luffy t={t} f={f} />
-          </g>
-        </>
-      )}
-      {(volley || gap || grab || scene === "hit") &&
-        range(volley ? 6 : 1).map((i) => {
-          const u = volley ? (f / 16 + i * 0.19) % 1 : 0;
-          const m = gap
-            ? 503 + Math.exp(-f * 0.2) * 74
-            : grab
-              ? x + 124 + 261 * (1 - ease(f / 10))
-              : scene === "hit"
-                ? 370 - 140 * ease(t * 3)
-                : 493 + 305 * (1 - Math.sin(u * Math.PI));
-          const n = grab
-            ? shot.gojo === "hand_sign"
-              ? 826
-              : 930
-            : gap
-              ? 708
-              : volley
-                ? 610 + i * 60
-                : 742;
-          return (
-            <g key={i} opacity={volley ? 0.88 : 1}>
-              {[
-                "#120e1b",
-                effect === "pulse" || grab ? "#241a36" : "#eda569",
-              ].map((c, j) => (
-                <path
-                  key={j}
-                  d={`M${ny - 70} 856Q${(ny - 70 + m) / 2} ${n + (volley ? Math.sin(f * 0.44 + i) * 92 : 22)} ${m} ${n}`}
-                  stroke={c}
-                  strokeWidth={j ? 54 : 74}
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              ))}
-              <g transform={`translate(${m} ${n}) scale(-1 1)`}>
-                <Fist
-                  grab={grab}
-                  color={effect === "pulse" || grab ? "#241a36" : "#eda569"}
-                />
-              </g>
-            </g>
-          );
-        })}
-      {(gap || (volley && shot.gojo === "idle_pockets")) && (
-        <>
-          <path
-            d="M360 435Q482 713 348 1067"
-            stroke="#0fbaff88"
-            strokeWidth="28"
-            fill="none"
-          />
-          <path
-            d="M360 435Q482 713 348 1067"
-            stroke="white"
-            strokeWidth="6"
-            fill="none"
-          />
-          {gap &&
-            range(7).map((i) => (
-              <path
-                key={i}
-                stroke="#88ffff"
-                strokeWidth="6"
-                fill="none"
-                d={`M419 709l${35 * Math.sin(i * 14)} ${85 * Math.cos(i * 14 + f * 0.12)}`}
-              />
-            ))}
-          {effect === "pulse" && (
-            <Orb
-              x={410 - 110 * ease(t * 2)}
-              y={760 + 58 * t}
-              r={19 + 22 * t}
-              hue="#a900ff"
-            />
-          )}
-        </>
-      )}
-      {scene === "eyes" && (
-        <g transform="translate(264 670)">
-          <rect
-            x="-365"
-            y="-98"
-            width="730"
-            height="196"
-            fill="#ffe3db"
-            stroke="#131022"
-            strokeWidth="8"
-          />
-          {[-1, 1].map((i) => (
-            <g key={i} transform={`scale(${i} 1)`}>
-              <path
-                d="M40 13Q129 -50 238 -33Q173 59 40 13Z"
-                fill="white"
-                stroke="black"
-                strokeWidth="6"
-              />
-              <circle cx={136} r={32} fill="#269cff" />
-              <circle cx={136} r={20 + t * 5} fill="#85faff" />
-              <circle cx={128} cy={-8} r={12} fill="white" />
-              <path
-                d="M35 -10Q160 -85 249 -47M188 -26l28 -28M207 -28l28 -28"
-                stroke="#473955"
-                strokeWidth={5}
-                fill="none"
-              />
-            </g>
-          ))}
-        </g>
-      )}
-      {(scene === "red" || scene === "repel") && (
-        <Orb
-          x={scene === "red" ? 428 : 590 + 810 * ease(t)}
-          y={866}
-          r={scene === "red" ? 25 + 86 * t : 177}
-          hue="#ff1240"
+        <path
+          d="M78 1266L180 1009H900L1002 1266Z"
+          stroke="#392e48"
+          strokeWidth="10"
+          fill="#c8c2c7"
         />
-      )}
-      {scene === "sign" &&
-        range(4).map((i) => (
-          <circle
+        {range(7).map((i) => (
+          <path
             key={i}
-            cx="450"
-            cy="788"
-            r={160 + i * 63 + t * 153}
-            stroke="#321a5c"
-            strokeWidth="9"
-            strokeDasharray="93 33"
-            strokeDashoffset={f * 7}
+            d={`M${210 + 110 * i} 1010L${94 + 148 * i} 1265L${110 + 144 * i} 1406`}
+            stroke="#665978"
+            strokeWidth="5"
             fill="none"
           />
         ))}
-      {giant && (
+        <path d="M149 1092H931M113 1173H964" stroke="#665978" strokeWidth="6" />
         <path
-          d={`M842 853Q1102 -360 401 ${fall ? 315 + drop * 592 : 320}`}
-          fill="none"
-          stroke="#261733"
-          strokeWidth={72}
+          d="M94 1265L135 1173H262L242 1265Z"
+          fill="white"
+          stroke="#2bcdc2"
+          strokeWidth={tile ? 10 : 4}
         />
-      )}
-      {giant && (
-        <g
-          transform={`translate(401 ${fall ? 315 + drop * 592 : 320}) scale(${fall ? 6.3 : 1 + t * 5.3})`}
-        >
-          {[-1, 1].map((s) => (
-            <g key={s} transform={`scale(${s} 1)`}>
-              {["#0e0a19", "#ff2938"].map((c, i) => (
-                <path
-                  key={c}
-                  d={`M24 -120L72 -46L${49 + Math.sin(f) * 5} -18L98 21L76 30L131 99`}
-                  stroke={c}
-                  strokeWidth={i ? 4 : 11}
-                  fill="none"
-                />
-              ))}
-            </g>
-          ))}
-          <g transform="rotate(90)">
-            <Fist color="#241528" />
-          </g>
-        </g>
-      )}
-      {flight &&
-        range(20).map((i) => (
+        <path d="M83 1275H995" stroke="#ffe59a" strokeWidth="14" />
+        {tile && (
+          <path
+            transform={`translate(115 ${1053 + 14 * Math.sin(f * 0.23)})`}
+            d="M-15 0V39H-38L0 83L38 39H15V0Z"
+            fill="#ff5d48"
+            stroke="#282638"
+            strokeWidth="5"
+          />
+        )}
+        {((smash && impact >= 0) || shift || after || scene === "blast") && (
+          <path
+            d="M651 1140L529 1164L549 1218L463 1261L496 1323L453 1404M651 1140L741 1161L706 1190L916 1215M651 1140L611 1097L656 1051L601 1010"
+            stroke="#392441"
+            strokeWidth="11"
+            fill="none"
+          />
+        )}
+      </g>
+      <ellipse
+        cx={bx}
+        cy={after ? 1412 : 1206}
+        rx="147"
+        ry="28"
+        fill="#200d3355"
+      />
+      <ellipse
+        cx={x}
+        cy={scene === "blast" ? 1381 : 1206}
+        rx="124"
+        ry="27"
+        fill="#200d3355"
+      />
+      {(shot.effect === "rush" || shift || scene === "dodge") &&
+        range(34).map((i) => (
           <path
             key={i}
-            d="M0 0l36 -16l20 33l-34 20Z"
-            fill="#62657d"
-            stroke="#262535"
-            strokeWidth={5}
-            transform={`translate(${(i * 168 + f * 19) % 1080} ${1219 - Math.abs(Math.sin(f * 0.063 + i)) * 360}) rotate(${f * 7 + i})`}
+            d={`M${((i * 157 - f * 49 + 12000) % 1540) - 200} ${450 + i * 24}l${112 + (i % 6) * 49} -12 -95 15Z`}
+            fill="white"
+            opacity=".7"
+          />
+        ))}
+      <g
+        transform={`translate(${bx} ${by}) scale(${heroReverse ? 1 : -1} 1) rotate(${smash ? 73 * punch : scene === "leap" ? -16 * t : 0} 0 -370)`}
+      >
+        {shot.atlas === "wind" && <Aura f={f} color="#ff6945" />}
+        <Fighter
+          hero
+          pose={shot.atlas}
+          t={t}
+          f={f}
+          reach={punch || (scene === "dodge" ? ease(t) : 0)}
+        />
+      </g>
+      {(volley || scene === "dash" || scene === "dodge") &&
+        [3, 2, 1].map((i) => (
+          <g
+            key={i}
+            opacity={0.28 / i}
+            transform={`translate(${x - i * 91} ${y})`}
+          >
+            <Fighter pose="dash" f={f - i * 3} t={t} />
+          </g>
+        ))}
+      <g
+        transform={`translate(${x} ${y}) scale(${reverse ? -1 : 1} ${low || scene === "dodge" ? 0.68 : 1})`}
+      >
+        {flintAura && <Aura f={f} color="#13ddbc" />}
+        <Fighter pose={shot.flint} f={f} t={t} reach={volley ? rush : punch} />
+      </g>
+      {volley && <Wave f={((f + 8) % 15) * 2} x={640} y={810} />}
+      {scene === "blast" && (
+        <g>
+          <path
+            d="M817 1040L590 1217"
+            stroke="#00ddce"
+            strokeWidth={108 + Math.sin(f) * 21}
+          />
+          <path d="M817 1040L590 1217" stroke="white" strokeWidth="56" />
+          <Orb
+            x={603}
+            y={1211}
+            hue="#15dfe7"
+            r={100 + Math.sin(f * 0.4) * 19}
+          />
+        </g>
+      )}
+      {(clash || smash || land) && <Wave f={impact} x={flashX} y={flashY} />}
+      {debrisTime > 0 &&
+        (smash || land || scene === "recoil" || shift) &&
+        range(19).map((i) => (
+          <path
+            key={i}
+            fill="#827893"
+            stroke="#392c4d"
+            strokeWidth="4"
+            d="M-13 -12L9 -19L23 0L7 15L-21 13Z"
+            transform={`translate(${flashX + Math.sin(i * 92) * 553 * debrisTime} ${flashY + 70 - 1120 * debrisTime * (1 - debrisTime) * (1 + (i % 4) * 0.36)}) rotate(${f * 9 + i})`}
           />
         ))}
     </g>
   );
 }
-function Match() {
+function Match({ wordCaptions }: { wordCaptions: boolean }) {
   const now = useCurrentFrame(),
     index = beats.findIndex((b) => now < b.start + b.shot.frames);
   const { start, shot } = beats[index],
     f = now - start,
     t = f / (shot.frames - 1);
   const { scene, effect } = shot;
-  const cut = scene === "memory" || scene === "map";
+  const cut = ["rule", "map", "slide", "mapwin"].includes(scene);
   const impact =
     effect === "drop"
       ? f - Math.ceil(shot.frames * 0.65)
@@ -301,20 +254,14 @@ function Match() {
         : 99;
   const flash = impact >= 0 && impact < 5;
   const words = cues[index].words;
-  const cue = words.filter((w) => w.from <= f).at(-1)!;
+  const cue = wordCaptions
+    ? words.filter((w) => w.from <= f).at(-1)!
+    : { text: shot.caption, from: 0 };
   // Render the 3D backgrounds once and track the camera across each plate.
-  const plate =
-    scene === "ruins"
-      ? 4
-      : scene === "flight"
-        ? 5
-        : index >= 23
-          ? 3
-          : index % 3;
-  const close = ["future", "gojo", "luffy", "gap", "eyes"].includes(scene);
+  const plate = index % 3;
+  const close = ["flint", "atlas", "tile", "verdict"].includes(scene);
   const pan =
-    scene === "flight" ? 320 : scene === "repel" ? -300 : index % 2 ? 76 : -76;
-  const stamina = Math.max(0, 1 - (now - 2040) / 690);
+    scene === "dash" ? -320 : scene === "shift" ? 300 : index % 2 ? 76 : -76;
   return (
     <AbsoluteFill
       style={{
@@ -327,7 +274,7 @@ function Match() {
         style={{
           filter: flash
             ? "grayscale(1) contrast(8)"
-            : scene === "future" || (scene === "gap" && index === 7)
+            : scene === "bait"
               ? "saturate(.24)"
               : "none",
         }}
@@ -368,57 +315,20 @@ function Match() {
             />
           ))}
         </svg>
-        {scene === "fingers" && (
-          <AbsoluteFill style={{ background: "#0a102b" }} />
-        )}
-        {(scene === "blast" || scene === "fuse" || scene === "fall") && (
+        {["blast", "charge", "smash", "clash"].includes(scene) && (
           <AbsoluteFill
-            style={{ background: scene === "fall" ? "#85052499" : "#50149e66" }}
+            style={{ background: "linear-gradient(#20164caa,#33226944)" }}
           />
         )}
         <svg style={{ position: "absolute" }} width="1080" height="1920">
           {cut ? (
-            <Cutaway scene={scene} f={f} t={t} inside={effect === "pulse"} />
+            <Diagram scene={scene} t={t} />
           ) : (
-            <>
-              {scene !== "ruins" && <Exchange shot={shot} t={t} f={f} />}
-              <Magic scene={scene} f={f} t={t} />
-            </>
+            <Arena shot={shot} t={t} f={f} impact={impact} />
           )}
-          {impact >= 0 && impact < 12 && <Impact f={impact} />}
+          {impact >= 0 && impact < 10 && <Impact f={impact} />}
         </svg>
       </AbsoluteFill>
-      {index >= 24 && index < 32 && (
-        <svg
-          width="170"
-          height="170"
-          style={{ position: "absolute", right: 49, top: 112 }}
-        >
-          <circle
-            cx={85}
-            cy={85}
-            r={73}
-            fill="#111324"
-            stroke="#fff"
-            strokeWidth={6}
-          />
-          <circle
-            cx={85}
-            cy={85}
-            r={58}
-            fill="none"
-            stroke={stamina < 0.3 ? "#ff4137" : "#56ffd7"}
-            strokeWidth={12}
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset={1 - stamina}
-            transform="rotate(-90 85 85)"
-          />
-          <text x={85} y={102} fill="white" fontSize={46} textAnchor="middle">
-            {Math.ceil(stamina * 23)}
-          </text>
-        </svg>
-      )}
       <div
         style={{
           position: "absolute",
@@ -429,7 +339,7 @@ function Match() {
           textAlign: "center",
           whiteSpace: "nowrap",
           color: "white",
-          fontSize: Math.min(109, 1190 / cue.text.length),
+          fontSize: Math.min(109, 1100 / cue.text.length),
           WebkitTextStroke: "23px #0b0911",
           paintOrder: "stroke fill",
           textShadow: "0 9px #0b0911",
@@ -455,6 +365,7 @@ registerRoot(() => (
   <Composition
     id="Versus"
     component={Match}
+    defaultProps={{ wordCaptions: false }}
     width={1080}
     height={1920}
     fps={30}

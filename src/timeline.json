@@ -1,287 +1,376 @@
 [
   {
-    "frames": 90,
-    "scene": "vista",
-    "gojo": "idle_pockets",
-    "luffy": "hands_out",
-    "effect": "none",
-    "narration": "Can Gojo stop a punch before it lands?",
-    "ttsText": "Can Go-Joe stop a punch before it lands?"
-  },
-  {
-    "frames": 90,
-    "scene": "gojo",
-    "gojo": "idle_pockets",
-    "luffy": "hands_out",
-    "effect": "barrier",
-    "narration": "With Infinity, nothing gets close."
-  },
-  {
-    "frames": 90,
-    "scene": "eyes",
-    "gojo": "idle_pockets",
-    "luffy": "hands_out",
-    "effect": "charge",
-    "narration": "His Six Eyes catch every move."
-  },
-  {
-    "frames": 90,
-    "scene": "luffy",
-    "gojo": "idle_pockets",
-    "luffy": "laughing",
-    "effect": "steam",
-    "narration": "But here comes Luffy in Gear Five!",
-    "ttsText": "But here comes Loo-fee in Gear Five!"
-  },
-  {
+    "act": 1,
     "frames": 90,
     "scene": "wide",
-    "gojo": "idle_pockets",
-    "luffy": "hands_out",
-    "effect": "steam",
-    "narration": "Look at the steam rolling off him."
-  },
-  {
-    "frames": 90,
-    "scene": "rush",
-    "gojo": "idle_pockets",
-    "luffy": "gatling_fists",
-    "effect": "rush",
-    "narration": "He opens with a hundred punches."
-  },
-  {
-    "frames": 60,
-    "scene": "gap",
-    "gojo": "idle_pockets",
-    "luffy": "stretched_hit",
-    "effect": "barrier",
-    "narration": "Watch the last one."
-  },
-  {
-    "frames": 90,
-    "scene": "gap",
-    "gojo": "idle_pockets",
-    "luffy": "stretched_hit",
-    "effect": "barrier",
-    "narration": "It stops an inch from his face."
-  },
-  {
-    "frames": 90,
-    "scene": "gojo",
-    "gojo": "idle_pockets",
-    "luffy": "hands_out",
-    "effect": "none",
-    "narration": "Gojo still has both hands in his pockets.",
-    "ttsText": "Go-Joe still has both hands in his pockets."
-  },
-  {
-    "frames": 60,
-    "scene": "red",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
+    "flint": "guard",
+    "atlas": "ready",
     "effect": "charge",
-    "narration": "One flick. Reversal Red!"
+    "caption": "SPEED VS POWER",
+    "narration": "Can speed beat a single punch?",
+    "ttsText": "Can speed beat a single punch?"
   },
   {
+    "act": 1,
     "frames": 90,
-    "scene": "repel",
-    "gojo": "hands_out",
-    "luffy": "knocked_back",
-    "effect": "crack",
-    "narration": "Luffy goes flying across the field.",
-    "ttsText": "Loo-fee goes flying across the field."
+    "scene": "flint",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "steam",
+    "caption": "FLINT",
+    "narration": "Flint moves faster than your eyes can follow.",
+    "ttsText": "Flint moves faster than your eyes can follow."
   },
   {
+    "act": 1,
+    "frames": 90,
+    "scene": "atlas",
+    "flint": "guard",
+    "atlas": "guard",
+    "effect": "pulse",
+    "caption": "ATLAS",
+    "narration": "Atlas once split a mountain with one fist.",
+    "ttsText": "Atlas once split a mountain with one fist."
+  },
+  {
+    "act": 1,
     "frames": 60,
     "scene": "wide",
-    "gojo": "idle_pockets",
-    "luffy": "laughing",
-    "effect": "steam",
-    "narration": "And he lands laughing."
-  },
-  {
-    "frames": 90,
-    "scene": "luffy",
-    "gojo": "idle_pockets",
-    "luffy": "laughing",
-    "effect": "steam",
-    "narration": "Why? He's figured something out."
-  },
-  {
-    "frames": 90,
-    "scene": "map",
-    "gojo": "idle_pockets",
-    "luffy": "stretched_hit",
-    "effect": "barrier",
-    "narration": "A normal punch needs contact."
-  },
-  {
-    "frames": 90,
-    "scene": "map",
-    "gojo": "idle_pockets",
-    "luffy": "stretched_hit",
-    "effect": "pulse",
-    "narration": "Ryuo sends the force inside.",
-    "ttsText": "Ree-oh sends the force inside."
-  },
-  {
-    "frames": 90,
-    "scene": "memory",
-    "gojo": "idle_pockets",
-    "luffy": "hands_out",
-    "effect": "crack",
-    "narration": "Remember how he got past Kaido's scales?",
-    "ttsText": "Remember how he got past Kai-doe's scales?"
-  },
-  {
-    "frames": 90,
-    "scene": "gap",
-    "gojo": "idle_pockets",
-    "luffy": "stretched_hit",
-    "effect": "barrier",
-    "narration": "Now watch that gap again."
-  },
-  {
-    "frames": 90,
-    "scene": "gap",
-    "gojo": "idle_pockets",
-    "luffy": "stretched_hit",
-    "effect": "pulse",
-    "narration": "The fist stops. The shock doesn't."
-  },
-  {
-    "frames": 90,
-    "scene": "hit",
-    "gojo": "knocked_back",
-    "luffy": "stretched_hit",
-    "effect": "crack",
-    "narration": "For once, Gojo takes a hit.",
-    "ttsText": "For once, Go-Joe takes a hit."
-  },
-  {
-    "frames": 90,
-    "scene": "gojo",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
+    "flint": "guard",
+    "atlas": "guard",
     "effect": "draw",
-    "narration": "Now the hands come out."
+    "caption": "ONE RULE",
+    "narration": "Just one rule.",
+    "ttsText": "Just one rule."
   },
   {
+    "act": 1,
     "frames": 90,
-    "scene": "orbs",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
-    "effect": "charge",
-    "narration": "Blue pulls. Red pushes."
+    "scene": "rule",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "barrier",
+    "caption": "RING OUT",
+    "narration": "Touch the dirt outside and you lose.",
+    "ttsText": "Touch the dirt outside and you lose."
   },
   {
+    "act": 1,
     "frames": 60,
-    "scene": "fuse",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
-    "effect": "fusion",
-    "narration": "Together? Hollow Purple!"
+    "scene": "tile",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "none",
+    "caption": "WATCH THE TILE",
+    "narration": "Watch that white tile.",
+    "ttsText": "Watch that white tile."
   },
   {
+    "act": 2,
+    "frames": 60,
+    "scene": "dash",
+    "flint": "dash",
+    "atlas": "ready",
+    "effect": "rush",
+    "caption": "SPEED BLITZ",
+    "narration": "Flint takes off!",
+    "ttsText": "Flint takes off!"
+  },
+  {
+    "act": 2,
+    "frames": 90,
+    "scene": "volley",
+    "flint": "strike",
+    "atlas": "guard",
+    "effect": "rush",
+    "caption": "SIX STRIKES",
+    "narration": "Six strikes in a heartbeat.",
+    "ttsText": "Six strikes in a heart-beat."
+  },
+  {
+    "act": 2,
+    "frames": 90,
+    "scene": "atlas",
+    "flint": "guard",
+    "atlas": "guard",
+    "effect": "barrier",
+    "caption": "NO DAMAGE",
+    "narration": "Atlas blocks every single one.",
+    "ttsText": "Atlas blocks every single one."
+  },
+  {
+    "act": 2,
+    "frames": 60,
+    "scene": "low",
+    "flint": "dash",
+    "atlas": "guard",
+    "effect": "draw",
+    "caption": "GO LOW",
+    "narration": "Flint goes low.",
+    "ttsText": "Flint goes low."
+  },
+  {
+    "act": 2,
+    "frames": 90,
+    "scene": "clash",
+    "flint": "strike",
+    "atlas": "strike",
+    "effect": "drop",
+    "caption": "SHOCKWAVE",
+    "narration": "Two fists meet. The whole valley shakes.",
+    "ttsText": "Two fists meet. The whole valley shakes."
+  },
+  {
+    "act": 2,
+    "frames": 90,
+    "scene": "tile",
+    "flint": "guard",
+    "atlas": "guard",
+    "effect": "rubble",
+    "caption": "IT MOVED",
+    "narration": "Did you see that tile move?",
+    "ttsText": "Did you see that tile move?"
+  },
+  {
+    "act": 3,
+    "frames": 90,
+    "scene": "map",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "none",
+    "caption": "LOOSE FLOOR",
+    "narration": "The platform sits on loose stone.",
+    "ttsText": "The platform sits on loose stone."
+  },
+  {
+    "act": 3,
+    "frames": 90,
+    "scene": "slide",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "pulse",
+    "caption": "SIDEWAYS FORCE",
+    "narration": "Hit it sideways and the ring slides.",
+    "ttsText": "Hit it sideways and the ring slides."
+  },
+  {
+    "act": 3,
+    "frames": 90,
+    "scene": "atlas",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "steam",
+    "caption": "HEAVY FEET",
+    "narration": "Atlas needs both feet planted for power.",
+    "ttsText": "Atlas needs both feet planted for power."
+  },
+  {
+    "act": 3,
+    "frames": 90,
+    "scene": "flint",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "charge",
+    "caption": "LIGHT FEET",
+    "narration": "Flint barely touches the ground.",
+    "ttsText": "Flint barely touches the ground."
+  },
+  {
+    "act": 3,
+    "frames": 120,
+    "scene": "wide",
+    "flint": "guard",
+    "atlas": "guard",
+    "effect": "fusion",
+    "caption": "THE TRAP",
+    "narration": "But Atlas has been walking him toward the edge.",
+    "ttsText": "But Atlas has been walking him toward the edge."
+  },
+  {
+    "act": 4,
+    "frames": 90,
+    "scene": "back",
+    "flint": "guard",
+    "atlas": "guard",
+    "effect": "draw",
+    "caption": "NO ROOM",
+    "narration": "One more step and Flint is out.",
+    "ttsText": "One more step and Flint is out."
+  },
+  {
+    "act": 4,
+    "frames": 90,
+    "scene": "charge",
+    "flint": "power",
+    "atlas": "guard",
+    "effect": "charge",
+    "caption": "AURA IGNITES",
+    "narration": "A green flame climbs his arms.",
+    "ttsText": "A green flame climbs his arms."
+  },
+  {
+    "act": 4,
+    "frames": 90,
+    "scene": "atlas",
+    "flint": "power",
+    "atlas": "wind",
+    "effect": "charge",
+    "caption": "FULL POWER",
+    "narration": "Atlas pulls his fist all the way back.",
+    "ttsText": "Atlas pulls his fist all the way back."
+  },
+  {
+    "act": 4,
+    "frames": 60,
+    "scene": "clash",
+    "flint": "strike",
+    "atlas": "strike",
+    "effect": "drop",
+    "caption": "HEAD ON",
+    "narration": "They collide again!",
+    "ttsText": "They collide again!"
+  },
+  {
+    "act": 4,
+    "frames": 90,
+    "scene": "recoil",
+    "flint": "hurt",
+    "atlas": "guard",
+    "effect": "rubble",
+    "caption": "LOSING GROUND",
+    "narration": "Flint slides to the last tile.",
+    "ttsText": "Flint slides to the last tile."
+  },
+  {
+    "act": 4,
+    "frames": 60,
+    "scene": "flint",
+    "flint": "guard",
+    "atlas": "guard",
+    "effect": "none",
+    "caption": "THAT SMILE",
+    "narration": "Why is he smiling?",
+    "ttsText": "Why is he smiling?"
+  },
+  {
+    "act": 5,
+    "frames": 90,
+    "scene": "bait",
+    "flint": "guard",
+    "atlas": "wind",
+    "effect": "barrier",
+    "caption": "THE BAIT",
+    "narration": "He wants Atlas to jump.",
+    "ttsText": "He wants Atlas to jump."
+  },
+  {
+    "act": 5,
+    "frames": 60,
+    "scene": "leap",
+    "flint": "guard",
+    "atlas": "wind",
+    "effect": "rush",
+    "caption": "AIRBORNE",
+    "narration": "Atlas takes the bait!",
+    "ttsText": "Atlas takes the bait!"
+  },
+  {
+    "act": 5,
+    "frames": 90,
+    "scene": "dodge",
+    "flint": "dash",
+    "atlas": "strike",
+    "effect": "draw",
+    "caption": "SLIP UNDER",
+    "narration": "Flint ducks under the punch.",
+    "ttsText": "Flint ducks under the punch."
+  },
+  {
+    "act": 5,
+    "frames": 90,
+    "scene": "smash",
+    "flint": "dash",
+    "atlas": "strike",
+    "effect": "drop",
+    "caption": "ONE PUNCH",
+    "narration": "One punch splits the stone!",
+    "ttsText": "One punch splits the stone!"
+  },
+  {
+    "act": 5,
+    "frames": 60,
+    "scene": "flint",
+    "flint": "power",
+    "atlas": "strike",
+    "effect": "charge",
+    "caption": "NOW!",
+    "narration": "Now watch Flint.",
+    "ttsText": "Now watch Flint."
+  },
+  {
+    "act": 5,
     "frames": 90,
     "scene": "blast",
-    "gojo": "hands_out",
-    "luffy": "knocked_back",
+    "flint": "power",
+    "atlas": "strike",
     "effect": "blast",
-    "narration": "Luffy ducks under the blast.",
-    "ttsText": "Loo-fee ducks under the blast."
+    "caption": "SHIFT THE RING",
+    "narration": "He fires straight into the side of the ring.",
+    "ttsText": "He fires straight into the side of the ring."
   },
   {
+    "act": 6,
     "frames": 90,
-    "scene": "ruins",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
+    "scene": "shift",
+    "flint": "dash",
+    "atlas": "hurt",
     "effect": "rubble",
-    "narration": "It drills straight through three pillars."
+    "caption": "TEN FEET LEFT",
+    "narration": "The entire platform shoots ten feet left.",
+    "ttsText": "The entire platform shoots ten feet left."
   },
   {
+    "act": 6,
     "frames": 90,
-    "scene": "luffy",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
-    "effect": "steam",
-    "narration": "But Gear Five is running out."
-  },
-  {
-    "frames": 90,
-    "scene": "sign",
-    "gojo": "hand_sign",
-    "luffy": "hands_out",
-    "effect": "charge",
-    "narration": "Gojo raises two fingers.",
-    "ttsText": "Go-Joe raises two fingers."
-  },
-  {
-    "frames": 90,
-    "scene": "fingers",
-    "gojo": "hand_sign",
-    "luffy": "hands_out",
-    "effect": "barrier",
-    "narration": "One more second and the domain opens."
-  },
-  {
-    "frames": 90,
-    "scene": "future",
-    "gojo": "hand_sign",
-    "luffy": "hands_out",
-    "effect": "pulse",
-    "narration": "Luffy sees that second before it happens.",
-    "ttsText": "Loo-fee sees that second before it happens."
-  },
-  {
-    "frames": 90,
-    "scene": "grab",
-    "gojo": "hand_sign",
-    "luffy": "stretched_hit",
-    "effect": "rush",
-    "narration": "He grabs the wrist and pulls."
-  },
-  {
-    "frames": 60,
-    "scene": "wide",
-    "gojo": "hands_out",
-    "luffy": "hands_out",
-    "effect": "draw",
-    "narration": "No sign. No domain."
-  },
-  {
-    "frames": 90,
-    "scene": "giant",
-    "gojo": "hands_out",
-    "luffy": "stretched_hit",
-    "effect": "charge",
-    "narration": "Look up. That's his other fist!"
-  },
-  {
-    "frames": 90,
-    "scene": "fall",
-    "gojo": "hands_out",
-    "luffy": "stretched_hit",
+    "scene": "land",
+    "flint": "guard",
+    "atlas": "hurt",
     "effect": "drop",
-    "narration": "Bajrang Gun!",
-    "ttsText": "Budge-rung Gun!"
+    "caption": "TOUCHDOWN",
+    "narration": "Atlas lands where he started.",
+    "ttsText": "Atlas lands where he started."
   },
   {
-    "frames": 60,
-    "scene": "flight",
-    "gojo": "knocked_back",
-    "luffy": "laughing",
-    "effect": "crack",
-    "narration": "Gojo skips across the rocks.",
-    "ttsText": "Go-Joe skips across the rocks."
-  },
-  {
+    "act": 6,
     "frames": 90,
+    "scene": "verdict",
+    "flint": "guard",
+    "atlas": "hurt",
+    "effect": "pulse",
+    "caption": "OUTSIDE",
+    "narration": "But now his boots are in the dirt.",
+    "ttsText": "But now his boots are in the dirt."
+  },
+  {
+    "act": 6,
+    "frames": 90,
+    "scene": "mapwin",
+    "flint": "guard",
+    "atlas": "ready",
+    "effect": "barrier",
+    "caption": "RING OUT",
+    "narration": "Flint moved the ring while Atlas was airborne.",
+    "ttsText": "Flint moved the ring while Atlas was air-borne."
+  },
+  {
+    "act": 6,
+    "frames": 120,
     "scene": "win",
-    "gojo": "knocked_back",
-    "luffy": "laughing",
-    "effect": "steam",
-    "narration": "Luffy wins, still laughing!",
-    "ttsText": "Loo-fee wins, still laughing!"
+    "flint": "win",
+    "atlas": "ready",
+    "effect": "fusion",
+    "caption": "FLINT WINS",
+    "narration": "Flint wins! And that white tile gave him the idea.",
+    "ttsText": "Flint wins! And that white tile gave him the idea."
   }
 ]

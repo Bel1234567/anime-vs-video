@@ -1,6 +1,6 @@
-# Gojo vs Luffy · Infinity meets Gear Five
+# Flint vs Atlas · The loose tile
 
-A 96-second, 1080 × 1920 cartoon fight with 2,880 frames at 30 fps. Animated SVG fighters share a sunset meadow rendered in Three.js. Luffy wins the final exchange. The cut includes rapid punches, brief black-and-white flashes, camera shake and lightning.
+A 96-second vertical cartoon fight at 1080 × 1920 and 30 fps. Flint uses speed and a green energy aura against Atlas, a caped heavyweight. A shifting platform decides the match. Includes brief high-contrast flashes, screen shake and impact sounds.
 
 ## Preview and export
 
@@ -22,7 +22,7 @@ The CLI can download its browser. For an existing Chromium installation on Linux
 
 1. Copy [narration.txt](narration.txt) into ElevenLabs. Each of the 34 lines corresponds to one shot. For tighter timing, generate each line separately and place it at the start time in [narration.srt](narration.srt). The SRT contains whole lines and the exact available time per shot.
 2. With the local audio setup below, run `npm run audio` to export separate 96-second `out/narration.wav` and `out/effects.wav` stems. After rendering, run `npm run effects` to make `out/versus-effects.mp4` with only the sound effects.
-3. Add your new voice over that MP4 in an editor. Fit each line into its slot. The existing burned-in word captions follow Piper, so different delivery can shift individual word timings. Avoid adding a second copy of the effects.
+3. Add your new voice over that MP4 in an editor. Fit each line into its slot. If you use the optional word captions, their timing follows Piper and can drift with a different voice. Avoid adding a second copy of the effects.
 
 Use `npm run script` to export just the TXT and SRT from the timeline without Python or a speech model. No ElevenLabs credentials are required.
 
@@ -30,20 +30,24 @@ Use `npm run script` to export just the TXT and SRT from the timeline without Py
 
 [src/timeline.json](src/timeline.json) holds 34 beats. [src/story.ts](src/story.ts) sums their frame counts. Keep the total at 2,880 to maintain the runtime.
 
-| Time | Action |
-| --- | --- |
-| 0–15 s | Gojo's Six Eyes and Luffy's Gear Five |
-| 15–26 s | Gatling punches freeze short of Infinity |
-| 26–36 s | Reversal Red and Luffy's laughing recovery |
-| 36–45 s | Ryuo cutaway and Kaido flashback |
-| 45–57 s | An internal shock gets through |
-| 57–68 s | Hollow Purple tears through three pillars |
-| 68–85 s | Future sight, a wrist grab and an interrupted domain |
-| 85–96 s | Bajrang Gun, impact and Luffy's victory |
+| Act | Time | Action |
+| --- | --- | --- |
+| 1 | 0–16 s | Introduce the fighters, the ring-out rule and the white tile. |
+| 2 | 16–32 s | Six rapid strikes and a shockwave shift the tile. |
+| 3 | 32–48 s | A side view explains the loose foundation. |
+| 4 | 48–64 s | Flint powers up but gets pushed to the edge. |
+| 5 | 64–80 s | Atlas leaps and cracks the stone. Flint blasts the platform. |
+| 6 | 80–96 s | Atlas lands outside the ring. A replay reveals how Flint won. |
 
-Each beat has a positive integer `frames`, a `scene`, two pose fields (`gojo` and `luffy`), an `effect`, clean `narration` and optional `ttsText`. See [scripts/check-audio.mjs](scripts/check-audio.mjs) for accepted values. The seven poses are `idle_pockets`, `hands_out`, `gatling_fists`, `stretched_hit`, `laughing`, `hand_sign` and `knocked_back`.
+Every shot specifies its `act`, `frames` (45–120), `scene`, `flint` and `atlas` poses, `effect`, uppercase `caption`, clean `narration` and optional `ttsText`. The [validator](scripts/check-audio.mjs) checks all six acts, the 2,880-frame total, accepted values and audio alignment.
 
-[src/Fighter.tsx](src/Fighter.tsx) draws the characters, faces, steam and gloves. [src/Stage.tsx](src/Stage.tsx) draws the field and scenery. Run `npm run plates` after terrain changes to refresh the six transparent camera views in `public/meadow`. Remotion pans and zooms across these cached backgrounds during export. [src/Effects.tsx](src/Effects.tsx) contains the cutaways, orbs, pillar damage and impact rays. [src/index.tsx](src/index.tsx) choreographs each exchange, the camera crops, scorch marks, timer and captions. If you reorder the second half, review the scorch and timer boundaries in that file.
+The default centered captions last for one shot. For the rapid Piper-synced version, set `wordCaptions` in Studio or use this command.
+
+```sh
+npm run render -- --props='{"wordCaptions":true}'
+```
+
+[src/Fighter.tsx](src/Fighter.tsx) draws both articulated fighters. [src/Stage.tsx](src/Stage.tsx) draws the field and scenery. Run `npm run plates` after terrain changes to refresh the cached Three.js camera views. [src/Effects.tsx](src/Effects.tsx) draws diagrams, auras, shockwaves and comic impact rays. [src/index.tsx](src/index.tsx) choreographs the ring, camera moves, strikes and captions. The `drop` sound and impact animation both land 65% into a shot.
 
 ## Regenerate speech and timed captions
 
@@ -59,6 +63,6 @@ npm run audio
 
 After setup, activate the environment and run `npm run audio` after changing speech, effects, timing or order. Commit the resulting `public/audio/*.wav` and `src/cues.json` with the script. The model stays local.
 
-[Before mixing](scripts/audio.py), Piper reads `ttsText` when supplied and otherwise reads `narration`. Keep one spoken token per written token. For instance, write “Luffy wins” and speak “Loo-fee wins”. Hyphenate multi-part pronunciations. Use words known to PocketSphinx’s English dictionary. Write numbers as words. Shorten lines that need over 1.5× speed.
+[Before mixing](scripts/audio.py), Piper reads `ttsText` when supplied and otherwise reads `narration`. Keep one spoken token per written token. For instance, write “heartbeat” and speak “heart-beat”. Hyphenate multi-part pronunciations. Use words known to PocketSphinx’s English dictionary. Write numbers as words. Shorten lines that need over 1.5× speed.
 
-PocketSphinx aligns the spoken transcript to the tempo-adjusted voice. Word starts are rounded to local frames and very short words may share a cue with one neighbor. On-screen text always comes from narration. The final mix adds filtered air, bass transients and rising energy tones. Each 24 kHz mono WAV contains exactly 800 samples per video frame.
+PocketSphinx aligns the spoken transcript to the tempo-adjusted voice. Word starts are rounded to local frames and very short words may share a cue with one neighbor. Word mode uses the clean narration for its text. The final mix adds filtered air, bass transients and rising energy tones. Each 24 kHz mono WAV contains exactly 800 samples per video frame.

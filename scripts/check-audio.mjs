@@ -2,19 +2,17 @@ import { readFileSync } from "node:fs";
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const shots = read("src/timeline.json"),
   cues = read("src/cues.json");
-const poses = [
-  "idle_pockets",
-  "hands_out",
-  "gatling_fists",
-  "stretched_hit",
-  "laughing",
-  "hand_sign",
-  "knocked_back",
-];
+const poses = "guard ready dash strike power wind hurt win".split(" ");
 const scenes =
-  "wide eyes fingers future red repel vista gojo rush gap luffy memory map hit orbs fuse blast ruins grab sign giant fall flight win".split(
+  "wide flint atlas rule tile dash volley low clash map slide back charge recoil bait leap dodge smash blast shift land verdict mapwin win".split(
     " ",
   );
+if (
+  shots.reduce((sum, b) => sum + b.frames, 0) !== 2880 ||
+  shots[0]?.act !== 1 ||
+  shots.at(-1)?.act !== 6
+)
+  throw Error("Expected six acts over 2880 frames");
 if (shots.length !== cues.length)
   throw Error("Run npm run audio to refresh cue count");
 shots.forEach((s, i) => {
@@ -22,10 +20,14 @@ shots.forEach((s, i) => {
     wav = readFileSync(`public/audio/${i}.wav`);
   if (
     !scenes.includes(s.scene) ||
-    !poses.includes(s.gojo) ||
-    !poses.includes(s.luffy) ||
+    !poses.includes(s.flint) ||
+    !poses.includes(s.atlas) ||
     !Number.isSafeInteger(s.frames) ||
-    s.frames < 1 ||
+    s.frames < 45 ||
+    s.frames > 120 ||
+    !Number.isInteger(s.act) ||
+    (i > 0 && ![0, 1].includes(s.act - shots[i - 1].act)) ||
+    !/^[A-Z]+(?: [A-Z]+){0,2}!?$/.test(s.caption) ||
     !s.narration.trim() ||
     !"none rush barrier steam crack pulse draw charge fusion blast rubble drop"
       .split(" ")
