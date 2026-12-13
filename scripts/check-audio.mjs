@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const lines = read("scripts/lines.json");
 const shots = read("src/timeline.json");
 const cues = read("public/audio/cues.json");
 
-shots.forEach(({ caption, frames, effects, zoom }, i) => {
-  const line =
-    lines[caption] ?? caption[0].toUpperCase() + caption.slice(1).toLowerCase();
+shots.forEach(({ caption, frames, effects, zoom, narration, ttsText }, i) => {
+  const line = ttsText === undefined ? narration : ttsText;
+  if (!narration?.trim() || !line?.trim()) {
+    throw new Error(`Missing narration or empty ttsText at beat ${i}`);
+  }
   const cue = [caption, frames, effects, zoom, line];
   const wav = readFileSync(`public/audio/${i}.wav`);
   // The generator writes a 44-byte PCM header, then 24 kHz mono int16.

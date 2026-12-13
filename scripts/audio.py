@@ -65,12 +65,13 @@ def effects(shot, index, samples):
 
 def main():
     shots = json.loads(Path("src/timeline.json").read_text())
-    lines = json.loads(Path("scripts/lines.json").read_text())
     voice = PiperVoice.load(MODEL)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     cues = []
     for index, shot in enumerate(shots):
-        line = lines.get(shot["caption"], shot["caption"].capitalize())
+        line = shot.get("ttsText", shot["narration"])
+        if not shot["narration"].strip() or not line.strip():
+            raise ValueError(f"Empty narration or ttsText at beat {index}")
         samples = shot["frames"] * RATE // FPS
         mix = speech(voice, line, samples) + effects(shot, index, samples)
         mix[:72] *= np.linspace(0, 1, 72)

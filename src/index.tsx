@@ -1,3 +1,4 @@
+import { parsePose, type Pose } from "./Pose";
 import {
   AbsoluteFill,
   Html5Audio,
@@ -13,7 +14,6 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import shots from "./timeline.json";
 import { Fighter } from "./Fighter";
 
-type Shot = (typeof shots)[number];
 const effects = ["flash", "aura", "shake", "haki"];
 let duration = 0;
 const sequence = shots.map((shot, i) => {
@@ -30,17 +30,27 @@ const sequence = shots.map((shot, i) => {
     throw Error("Invalid timeline shot " + (i + 1));
   const from = duration;
   duration += shot.frames;
-  return { shot, from };
+  return {
+    shot: {
+      ...shot,
+      kaiPose: parsePose(shot.kaiPose),
+      nyxPose: parsePose(shot.nyxPose),
+    },
+    from,
+  };
 });
 
+type Shot = (typeof sequence)[number]["shot"];
 const rays = Array.from({ length: 68 }, (_, i) => random(i));
 function Panel({
+  pose,
   nyx,
   frame,
   solo,
   aura,
   scale,
 }: {
+  pose: Pose;
   nyx: boolean;
   frame: number;
   solo: boolean;
@@ -49,8 +59,9 @@ function Panel({
 }) {
   const id = nyx ? "violet" : "ember";
   const x = nyx ? 248 : 832;
-  const z = scale * (solo ? 1.48 : 1);
-  const center = solo ? 680 : 480;
+  const action = pose === "attack" || pose === "guard";
+  const z = scale * (solo ? (action ? 1.21 : 1.48) : 1);
+  const center = solo ? (action ? 575 : 680) : 480;
   return (
     <g transform={`translate(540 ${center}) scale(${z}) translate(-540 -450)`}>
       <defs>
@@ -120,7 +131,7 @@ function Panel({
             </g>
           );
         })}
-      <Fighter frame={frame} nyx={nyx} />
+      <Fighter pose={pose} frame={frame} nyx={nyx} />
       {rays.slice(0, 30).map((v, i) => (
         <path
           key={i}
@@ -160,7 +171,11 @@ function Scene({ shot }: { shot: Shot }) {
         <g
           transform={`translate(${shake * Math.sin(f * 42 + 1)} ${shake * Math.cos(f * 17)})`}
         >
-          <Panel {...panel} nyx={shot.view === "nyx"} />
+          <Panel
+            {...panel}
+            pose={shot.view === "nyx" ? shot.nyxPose : shot.kaiPose}
+            nyx={shot.view === "nyx"}
+          />
           {split && (
             <>
               <clipPath id="bottom">
@@ -168,7 +183,7 @@ function Scene({ shot }: { shot: Shot }) {
               </clipPath>
               <g clipPath="url(#bottom)">
                 <g transform="translate(0 960)">
-                  <Panel {...panel} nyx />
+                  <Panel {...panel} pose={shot.nyxPose} nyx />
                 </g>
               </g>
             </>

@@ -35,7 +35,9 @@ Remotion can download Chrome Headless Shell on the first render. To use an exist
 
 The 44 mixed WAVs in `public/audio/` are included. No speech service, Python installation or API key is needed for normal playback or rendering. Each clip plays inside its shot's Remotion sequence, starting at the same frame. At 24 kHz and 30 fps each frame uses exactly 800 mono samples.
 
-To change a spoken line, edit [scripts/lines.json](scripts/lines.json). The keys are captions. The values include pronunciation hints such as “Nicks” for Nyx. New captions without overrides are read in sentence case. The generator uses the local [Piper Joe voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/joe/medium/MODEL_CARD) and FFmpeg for pitch-preserving timing adjustments. It rejects lines that need more than 1.5× speed. Shorten those lines and try again.
+Edit each beat in [src/timeline.json](src/timeline.json). Write the clean sentence in `narration`. Piper reads that sentence unless the beat includes a nonempty `ttsText` pronunciation override. The renderer displays only `caption` and `label`. For example, use “Haki clash!” in narration and “Hah-kee clash!” for speech.
+
+The generator uses the local [Piper Joe voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/joe/medium/MODEL_CARD) and FFmpeg for pitch-preserving timing adjustments. It rejects lines that need more than 1.5× speed. Shorten those lines and try again.
 
 For regeneration only, install FFmpeg on your PATH and set up Python 3.12 once from the repo root (macOS/Linux).
 
@@ -60,6 +62,10 @@ Change the ordered array in [src/timeline.json](src/timeline.json). Each item st
   "view": "nyx",
   "caption": "Nyx",
   "label": "Speed  /  1 – 1",
+  "narration": "Speed goes to Nyx.",
+  "ttsText": "Speed goes to Nicks.",
+  "kaiPose": "hit",
+  "nyxPose": "attack",
   "zoom": 1.21,
   "effects": ["flash", "aura", "shake"]
 }
@@ -67,6 +73,7 @@ Change the ordered array in [src/timeline.json](src/timeline.json). Each item st
 
 - **frames** is a positive whole number. The composition duration is their sum. Keep the sum at **2,880 frames** for 96 seconds. Each beat in this cut runs 45–105 frames (1.5–3.5 seconds).
 - **view** selects `split`, `kai` or `nyx`.
+- **kaiPose** and **nyxPose** each accept `idle`, `attack`, `guard`, `powerup` or `hit`. Both apply in split view. Solo shots use the visible fighter’s pose. Pose changes alone require no new audio. [src/Pose.tsx](src/Pose.tsx) controls the motion, glove, arcs and background energy.
 - **caption** is the centered headline. **label** is the smaller gold tag. Both display in uppercase. Keep the text short and check the first frame of each shot for the largest type. Scores are written into labels by hand.
 - **zoom** sets the final camera scale. Use 1 for no sustained zoom. Each shot begins with a short punch-in.
 - **effects** accepts any combination of `shake` (decaying camera shake), `flash` (four grayscale frames), `aura` (purple energy) and `haki` (radial impact lines and lightning). Use `[]` to turn these off.

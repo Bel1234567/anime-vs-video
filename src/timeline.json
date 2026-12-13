@@ -1,51 +1,607 @@
 [
-  {"frames": 105, "view": "split", "caption": "TWO LEGENDS", "label": "Kai vs Nyx", "zoom": 1.13, "effects": ["aura"]},
-  {"frames": 90, "view": "split", "caption": "ONE ARENA", "label": "No escape", "zoom": 1.2, "effects": ["haki"]},
-  {"frames": 105, "view": "split", "caption": "NO LIMITS", "label": "All powers live", "zoom": 1.25, "effects": ["shake", "aura"]},
-  {"frames": 60, "view": "split", "caption": "FIGHT", "label": "First contact", "zoom": 1.35, "effects": ["shake", "flash", "haki"]},
-
-  {"frames": 75, "view": "kai", "caption": "FIRST MOVE", "label": "Kai attacks", "zoom": 1.28, "effects": ["haki"]},
-  {"frames": 45, "view": "nyx", "caption": "TOO SLOW", "label": "Nyx slips past", "zoom": 1.35, "effects": ["shake"]},
-  {"frames": 60, "view": "split", "caption": "BLIND SIDE", "label": "Speed clash", "zoom": 1.29, "effects": ["haki", "shake"]},
-  {"frames": 45, "view": "kai", "caption": "PIVOT", "label": "Kai turns", "zoom": 1.36, "effects": ["flash"]},
-  {"frames": 45, "view": "nyx", "caption": "COUNTER", "label": "Nyx strikes", "zoom": 1.38, "effects": ["haki", "shake"]},
-  {"frames": 60, "view": "split", "caption": "DIRECT HIT", "label": "Contact", "zoom": 1.31, "effects": ["shake", "haki"]},
-  {"frames": 75, "view": "kai", "caption": "STILL UP", "label": "Kai recovers", "zoom": 1.17, "effects": []},
-  {"frames": 60, "view": "nyx", "caption": "GONE AGAIN", "label": "Afterimage", "zoom": 1.32, "effects": ["haki"]},
-  {"frames": 75, "view": "split", "caption": "SPEED", "label": "Point to Nyx", "zoom": 1.19, "effects": ["shake"]},
-
-  {"frames": 75, "view": "kai", "caption": "IRON GUARD", "label": "Kai braces", "zoom": 1.23, "effects": ["flash"]},
-  {"frames": 60, "view": "nyx", "caption": "SECOND WAVE", "label": "Nyx attacks", "zoom": 1.28, "effects": ["haki"]},
-  {"frames": 75, "view": "split", "caption": "ZERO DAMAGE", "label": "Guard holds", "zoom": 1.24, "effects": ["shake", "flash", "haki"]},
-  {"frames": 60, "view": "kai", "caption": "DEFENSE", "label": "Point to Kai", "zoom": 1.16, "effects": []},
-  {"frames": 60, "view": "nyx", "caption": "SAME PATTERN", "label": "Nyx watches", "zoom": 1.27, "effects": ["flash"]},
-  {"frames": 75, "view": "kai", "caption": "LEFT OPEN", "label": "Kai drops guard", "zoom": 1.31, "effects": []},
-  {"frames": 60, "view": "nyx", "caption": "FEINT", "label": "Switch sides", "zoom": 1.34, "effects": ["haki", "shake"]},
-  {"frames": 75, "view": "split", "caption": "BATTLE IQ", "label": "Point to Nyx", "zoom": 1.21, "effects": ["flash"]},
-
-  {"frames": 90, "view": "kai", "caption": "HEAT RISES", "label": "Kai powers up", "zoom": 1.18, "effects": ["shake"]},
-  {"frames": 75, "view": "split", "caption": "RAW POWER", "label": "Point to Kai", "zoom": 1.26, "effects": ["haki", "shake"]},
-  {"frames": 60, "view": "nyx", "caption": "EYES OPEN", "label": "Nyx awakens", "zoom": 1.32, "effects": ["flash"]},
-  {"frames": 75, "view": "nyx", "caption": "VIOLET AURA", "label": "First pulse", "zoom": 1.19, "effects": ["aura"]},
-  {"frames": 60, "view": "split", "caption": "PRESSURE", "label": "Arena trembles", "zoom": 1.26, "effects": ["aura", "shake"]},
-  {"frames": 45, "view": "kai", "caption": "PUSH BACK", "label": "Kai resists", "zoom": 1.34, "effects": ["shake", "haki"]},
-  {"frames": 60, "view": "nyx", "caption": "OVERDRIVE", "label": "Second pulse", "zoom": 1.36, "effects": ["aura", "shake"]},
-  {"frames": 60, "view": "split", "caption": "LIMIT BREAK", "label": "Power surge", "zoom": 1.38, "effects": ["aura", "haki", "shake"]},
-  {"frames": 75, "view": "split", "caption": "DEAD EVEN", "label": "Two points each", "zoom": 1.22, "effects": ["aura", "flash"]},
-
-  {"frames": 75, "view": "split", "caption": "LAST EXCHANGE", "label": "Sudden death", "zoom": 1.29, "effects": ["aura", "haki"]},
-  {"frames": 60, "view": "kai", "caption": "ALL IN", "label": "Kai charges", "zoom": 1.39, "effects": ["shake", "haki"]},
-  {"frames": 45, "view": "nyx", "caption": "VANISH", "label": "Nyx evades", "zoom": 1.41, "effects": ["aura", "shake"]},
-  {"frames": 45, "view": "kai", "caption": "READ IT", "label": "Kai anticipates", "zoom": 1.43, "effects": ["flash", "haki"]},
-  {"frames": 60, "view": "split", "caption": "HAKI CLASH", "label": "Collision", "zoom": 1.46, "effects": ["shake", "aura", "haki"]},
-  {"frames": 45, "view": "kai", "caption": "ONE MORE", "label": "Kai presses", "zoom": 1.44, "effects": ["haki", "shake"]},
-  {"frames": 45, "view": "nyx", "caption": "SLIP INSIDE", "label": "Nyx closes in", "zoom": 1.45, "effects": ["shake", "aura", "haki"]},
-  {"frames": 45, "view": "split", "caption": "GUARD BREAK", "label": "Defense falls", "zoom": 1.48, "effects": ["flash", "shake", "haki"]},
-  {"frames": 45, "view": "nyx", "caption": "FINAL BLOW", "label": "Nyx strikes", "zoom": 1.5, "effects": ["shake", "aura", "haki"]},
-  {"frames": 60, "view": "split", "caption": "IMPACT", "label": "Full force", "zoom": 1.52, "effects": ["shake", "flash", "aura", "haki"]},
-  {"frames": 75, "view": "kai", "caption": "DOWN", "label": "Kai falls", "zoom": 1.15, "effects": ["shake"]},
-
-  {"frames": 75, "view": "nyx", "caption": "UNSTOPPABLE", "label": "Nyx stands tall", "zoom": 1.2, "effects": ["aura"]},
-  {"frames": 75, "view": "nyx", "caption": "VICTORY", "label": "Nyx wins 3 – 2", "zoom": 1.26, "effects": ["shake", "aura", "haki"]},
-  {"frames": 90, "view": "split", "caption": "WHO WINS NEXT?", "label": "Pick a challenger", "zoom": 1.12, "effects": ["aura"]}
+  {
+    "frames": 105,
+    "view": "split",
+    "caption": "TWO LEGENDS",
+    "label": "Kai vs Nyx",
+    "zoom": 1.13,
+    "effects": [
+      "aura"
+    ],
+    "narration": "Two legends. Kai versus Nyx.",
+    "ttsText": "Two legends. Kai versus Nicks.",
+    "kaiPose": "idle",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 90,
+    "view": "split",
+    "caption": "ONE ARENA",
+    "label": "No escape",
+    "zoom": 1.2,
+    "effects": [
+      "haki"
+    ],
+    "narration": "One arena. No escape.",
+    "kaiPose": "guard",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 105,
+    "view": "split",
+    "caption": "NO LIMITS",
+    "label": "All powers live",
+    "zoom": 1.25,
+    "effects": [
+      "shake",
+      "aura"
+    ],
+    "narration": "No limits. First to three wins.",
+    "kaiPose": "powerup",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "FIGHT",
+    "label": "First contact",
+    "zoom": 1.35,
+    "effects": [
+      "shake",
+      "flash",
+      "haki"
+    ],
+    "narration": "Fight!",
+    "kaiPose": "attack",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "kai",
+    "caption": "FIRST MOVE",
+    "label": "Kai attacks",
+    "zoom": 1.28,
+    "effects": [
+      "haki"
+    ],
+    "narration": "Kai makes the first move.",
+    "kaiPose": "attack",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 45,
+    "view": "nyx",
+    "caption": "TOO SLOW",
+    "label": "Nyx slips past",
+    "zoom": 1.35,
+    "effects": [
+      "shake"
+    ],
+    "narration": "Too slow!",
+    "kaiPose": "attack",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "BLIND SIDE",
+    "label": "Speed clash",
+    "zoom": 1.29,
+    "effects": [
+      "haki",
+      "shake"
+    ],
+    "narration": "On his blind side!",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 45,
+    "view": "kai",
+    "caption": "PIVOT",
+    "label": "Kai turns",
+    "zoom": 1.36,
+    "effects": [
+      "flash"
+    ],
+    "narration": "Pivot",
+    "kaiPose": "guard",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 45,
+    "view": "nyx",
+    "caption": "COUNTER",
+    "label": "Nyx strikes",
+    "zoom": 1.38,
+    "effects": [
+      "haki",
+      "shake"
+    ],
+    "narration": "Counter!",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "DIRECT HIT",
+    "label": "Contact",
+    "zoom": 1.31,
+    "effects": [
+      "shake",
+      "haki"
+    ],
+    "narration": "Direct hit!",
+    "kaiPose": "hit",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "kai",
+    "caption": "STILL UP",
+    "label": "Kai recovers",
+    "zoom": 1.17,
+    "effects": [],
+    "narration": "Kai's still up!",
+    "kaiPose": "guard",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 60,
+    "view": "nyx",
+    "caption": "GONE AGAIN",
+    "label": "Afterimage",
+    "zoom": 1.32,
+    "effects": [
+      "haki"
+    ],
+    "narration": "She's gone again.",
+    "kaiPose": "idle",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "split",
+    "caption": "SPEED",
+    "label": "Point to Nyx",
+    "zoom": 1.19,
+    "effects": [
+      "shake"
+    ],
+    "narration": "Speed goes to Nyx.",
+    "ttsText": "Speed goes to Nicks.",
+    "kaiPose": "idle",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "kai",
+    "caption": "IRON GUARD",
+    "label": "Kai braces",
+    "zoom": 1.23,
+    "effects": [
+      "flash"
+    ],
+    "narration": "Kai's iron guard.",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 60,
+    "view": "nyx",
+    "caption": "SECOND WAVE",
+    "label": "Nyx attacks",
+    "zoom": 1.28,
+    "effects": [
+      "haki"
+    ],
+    "narration": "Here comes wave two!",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "split",
+    "caption": "ZERO DAMAGE",
+    "label": "Guard holds",
+    "zoom": 1.24,
+    "effects": [
+      "shake",
+      "flash",
+      "haki"
+    ],
+    "narration": "Zero damage!",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 60,
+    "view": "kai",
+    "caption": "DEFENSE",
+    "label": "Point to Kai",
+    "zoom": 1.16,
+    "effects": [],
+    "narration": "Defense goes to Kai.",
+    "kaiPose": "guard",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 60,
+    "view": "nyx",
+    "caption": "SAME PATTERN",
+    "label": "Nyx watches",
+    "zoom": 1.27,
+    "effects": [
+      "flash"
+    ],
+    "narration": "Same pattern.",
+    "kaiPose": "guard",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 75,
+    "view": "kai",
+    "caption": "LEFT OPEN",
+    "label": "Kai drops guard",
+    "zoom": 1.31,
+    "effects": [],
+    "narration": "His left is open.",
+    "kaiPose": "attack",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 60,
+    "view": "nyx",
+    "caption": "FEINT",
+    "label": "Switch sides",
+    "zoom": 1.34,
+    "effects": [
+      "haki",
+      "shake"
+    ],
+    "narration": "It's a feint!",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "split",
+    "caption": "BATTLE IQ",
+    "label": "Point to Nyx",
+    "zoom": 1.21,
+    "effects": [
+      "flash"
+    ],
+    "narration": "Battle IQ goes to Nyx.",
+    "ttsText": "Battle I Q goes to Nicks.",
+    "kaiPose": "idle",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 90,
+    "view": "kai",
+    "caption": "HEAT RISES",
+    "label": "Kai powers up",
+    "zoom": 1.18,
+    "effects": [
+      "shake"
+    ],
+    "narration": "The heat rises.",
+    "kaiPose": "powerup",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 75,
+    "view": "split",
+    "caption": "RAW POWER",
+    "label": "Point to Kai",
+    "zoom": 1.26,
+    "effects": [
+      "haki",
+      "shake"
+    ],
+    "narration": "Kai takes raw power!",
+    "kaiPose": "attack",
+    "nyxPose": "hit"
+  },
+  {
+    "frames": 60,
+    "view": "nyx",
+    "caption": "EYES OPEN",
+    "label": "Nyx awakens",
+    "zoom": 1.32,
+    "effects": [
+      "flash"
+    ],
+    "narration": "Her eyes open.",
+    "kaiPose": "idle",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 75,
+    "view": "nyx",
+    "caption": "VIOLET AURA",
+    "label": "First pulse",
+    "zoom": 1.19,
+    "effects": [
+      "aura"
+    ],
+    "narration": "A violet aura!",
+    "kaiPose": "idle",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "PRESSURE",
+    "label": "Arena trembles",
+    "zoom": 1.26,
+    "effects": [
+      "aura",
+      "shake"
+    ],
+    "narration": "Feel that pressure!",
+    "kaiPose": "guard",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 45,
+    "view": "kai",
+    "caption": "PUSH BACK",
+    "label": "Kai resists",
+    "zoom": 1.34,
+    "effects": [
+      "shake",
+      "haki"
+    ],
+    "narration": "Push back!",
+    "kaiPose": "attack",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 60,
+    "view": "nyx",
+    "caption": "OVERDRIVE",
+    "label": "Second pulse",
+    "zoom": 1.36,
+    "effects": [
+      "aura",
+      "shake"
+    ],
+    "narration": "Overdrive!",
+    "kaiPose": "guard",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "LIMIT BREAK",
+    "label": "Power surge",
+    "zoom": 1.38,
+    "effects": [
+      "aura",
+      "haki",
+      "shake"
+    ],
+    "narration": "Limit break!",
+    "kaiPose": "attack",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 75,
+    "view": "split",
+    "caption": "DEAD EVEN",
+    "label": "Two points each",
+    "zoom": 1.22,
+    "effects": [
+      "aura",
+      "flash"
+    ],
+    "narration": "Dead even. Two apiece.",
+    "kaiPose": "powerup",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 75,
+    "view": "split",
+    "caption": "LAST EXCHANGE",
+    "label": "Sudden death",
+    "zoom": 1.29,
+    "effects": [
+      "aura",
+      "haki"
+    ],
+    "narration": "One last exchange.",
+    "kaiPose": "guard",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 60,
+    "view": "kai",
+    "caption": "ALL IN",
+    "label": "Kai charges",
+    "zoom": 1.39,
+    "effects": [
+      "shake",
+      "haki"
+    ],
+    "narration": "Kai goes all in!",
+    "kaiPose": "attack",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 45,
+    "view": "nyx",
+    "caption": "VANISH",
+    "label": "Nyx evades",
+    "zoom": 1.41,
+    "effects": [
+      "aura",
+      "shake"
+    ],
+    "narration": "Vanish!",
+    "kaiPose": "attack",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 45,
+    "view": "kai",
+    "caption": "READ IT",
+    "label": "Kai anticipates",
+    "zoom": 1.43,
+    "effects": [
+      "flash",
+      "haki"
+    ],
+    "narration": "He read it!",
+    "kaiPose": "attack",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "HAKI CLASH",
+    "label": "Collision",
+    "zoom": 1.46,
+    "effects": [
+      "shake",
+      "aura",
+      "haki"
+    ],
+    "narration": "Haki clash!",
+    "ttsText": "Hah-kee clash!",
+    "kaiPose": "attack",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 45,
+    "view": "kai",
+    "caption": "ONE MORE",
+    "label": "Kai presses",
+    "zoom": 1.44,
+    "effects": [
+      "haki",
+      "shake"
+    ],
+    "narration": "One more!",
+    "kaiPose": "attack",
+    "nyxPose": "guard"
+  },
+  {
+    "frames": 45,
+    "view": "nyx",
+    "caption": "SLIP INSIDE",
+    "label": "Nyx closes in",
+    "zoom": 1.45,
+    "effects": [
+      "shake",
+      "aura",
+      "haki"
+    ],
+    "narration": "Slip inside!",
+    "kaiPose": "guard",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 45,
+    "view": "split",
+    "caption": "GUARD BREAK",
+    "label": "Defense falls",
+    "zoom": 1.48,
+    "effects": [
+      "flash",
+      "shake",
+      "haki"
+    ],
+    "narration": "Guard break!",
+    "kaiPose": "hit",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 45,
+    "view": "nyx",
+    "caption": "FINAL BLOW",
+    "label": "Nyx strikes",
+    "zoom": 1.5,
+    "effects": [
+      "shake",
+      "aura",
+      "haki"
+    ],
+    "narration": "Final blow!",
+    "kaiPose": "hit",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 60,
+    "view": "split",
+    "caption": "IMPACT",
+    "label": "Full force",
+    "zoom": 1.52,
+    "effects": [
+      "shake",
+      "flash",
+      "aura",
+      "haki"
+    ],
+    "narration": "Impact!",
+    "kaiPose": "hit",
+    "nyxPose": "attack"
+  },
+  {
+    "frames": 75,
+    "view": "kai",
+    "caption": "DOWN",
+    "label": "Kai falls",
+    "zoom": 1.15,
+    "effects": [
+      "shake"
+    ],
+    "narration": "Kai goes down!",
+    "kaiPose": "hit",
+    "nyxPose": "idle"
+  },
+  {
+    "frames": 75,
+    "view": "nyx",
+    "caption": "UNSTOPPABLE",
+    "label": "Nyx stands tall",
+    "zoom": 1.2,
+    "effects": [
+      "aura"
+    ],
+    "narration": "Unstoppable!",
+    "kaiPose": "hit",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 75,
+    "view": "nyx",
+    "caption": "VICTORY",
+    "label": "Nyx wins 3 – 2",
+    "zoom": 1.26,
+    "effects": [
+      "shake",
+      "aura",
+      "haki"
+    ],
+    "narration": "Victory! Nyx, three to two.",
+    "ttsText": "Victory! Nicks, three to two.",
+    "kaiPose": "idle",
+    "nyxPose": "powerup"
+  },
+  {
+    "frames": 90,
+    "view": "split",
+    "caption": "WHO WINS NEXT?",
+    "label": "Pick a challenger",
+    "zoom": 1.12,
+    "effects": [
+      "aura"
+    ],
+    "narration": "Who wins next?",
+    "kaiPose": "idle",
+    "nyxPose": "idle"
+  }
 ]
