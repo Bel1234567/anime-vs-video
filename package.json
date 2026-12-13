@@ -5,7 +5,11 @@
     "preview": "remotion studio src/index.tsx",
     "build": "tsc --noEmit && remotion bundle src/index.tsx",
     "render": "remotion render src/index.tsx Versus out/versus.mp4",
-    "still": "remotion still src/index.tsx Versus out/poster.png --frame=20"
+    "still": "remotion still src/index.tsx Versus out/poster.png --frame=20",
+    "audio": "python3 scripts/audio.py",
+    "prebuild": "node scripts/check-audio.mjs",
+    "prerender": "node scripts/check-audio.mjs",
+    "prepreview": "node scripts/check-audio.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "5.3.1",

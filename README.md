@@ -1,6 +1,6 @@
 # Kai vs Nyx
 
-A silent, vertical anime-style matchup built with Remotion and React. The **Versus** composition is 1080 × 1920 at 30 fps. The 96-second cut has 44 shots across six acts. It includes brief high-contrast flashes and camera shake.
+A narrated, vertical anime-style matchup built with Remotion and React. The **Versus** composition is 1080 × 1920 at 30 fps. The 96-second cut has 44 shots across six acts. It includes brief high-contrast flashes and camera shake.
 
 ## Act guide
 
@@ -27,9 +27,28 @@ Use Node.js 22 or 24 and npm. Run these commands from the repository root.
 | `npm run preview` | Open Remotion Studio. Select **Versus** and press Space to play. |
 | `npm run build` | Type-check the source and create the browser bundle in `build/`. |
 | `npm run still` | Save frame 20 to `out/poster.png`. |
-| `npm run render` | Export the full H.264 video to `out/versus.mp4`. |
+| `npm run render` | Export the full H.264 video with AAC audio to `out/versus.mp4`. |
 
 Remotion can download Chrome Headless Shell on the first render. To use an existing Chromium installation on Linux, run `npm run render -- --browser-executable=/usr/bin/chromium`. The same flag works with `npm run still`. Generated files are ignored by Git.
+
+## Narration and sound effects
+
+The 44 mixed WAVs in `public/audio/` are included. No speech service, Python installation or API key is needed for normal playback or rendering. Each clip plays inside its shot's Remotion sequence, starting at the same frame. At 24 kHz and 30 fps each frame uses exactly 800 mono samples.
+
+To change a spoken line, edit [scripts/lines.json](scripts/lines.json). The keys are captions. The values include pronunciation hints such as “Nicks” for Nyx. New captions without overrides are read in sentence case. The generator uses the local [Piper Joe voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/joe/medium/MODEL_CARD) and FFmpeg for pitch-preserving timing adjustments. It rejects lines that need more than 1.5× speed. Shorten those lines and try again.
+
+For regeneration only, install FFmpeg on your PATH and set up Python 3.12 once from the repo root (macOS/Linux).
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install piper-tts==1.3.0 numpy
+python -m piper.download_voices --download-dir .voices en_US-joe-medium
+```
+
+With that environment active, run `npm run audio` after editing captions, timing, zoom, effects or spoken lines. Synthesis runs offline once the model is downloaded. Then run `npm run build` and `npm run render`. Commit the regenerated WAVs and `public/audio/cues.json` with your edits. Preview, build and render check the cue list and clip lengths first.
+
+[scripts/audio.py](scripts/audio.py) adds a bass hit on shake, a filtered whoosh before cuts with Haki or flash, and a low pulsing tone under aura shots. Zoom at 1.4 or above boosts the hit. Each mix fades at the edges to prevent clicks.
 
 ## Edit the cut
 

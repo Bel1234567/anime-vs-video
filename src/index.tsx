@@ -1,5 +1,7 @@
 import {
   AbsoluteFill,
+  Html5Audio,
+  staticFile,
   Composition,
   registerRoot,
   Sequence,
@@ -276,7 +278,7 @@ function Scene({ shot }: { shot: Shot }) {
 function Match() {
   return (
     <>
-      {sequence.map(({ shot, from }) => (
+      {sequence.map(({ shot, from }, index) => (
         <Sequence
           key={from}
           from={from}
@@ -284,6 +286,7 @@ function Match() {
           name={shot.caption}
         >
           <Scene shot={shot} />
+          <Html5Audio src={staticFile(`audio/${index}.wav`)} />
         </Sequence>
       ))}
     </>
