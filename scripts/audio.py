@@ -44,20 +44,20 @@ def effects(shot, index, samples):
     t = np.arange(samples) / RATE
     rng = np.random.default_rng(index)
     noise = rng.standard_normal(samples)
-    fx = shot["effects"]
+    fx = shot["effect"]
     mix = np.zeros(samples)
-    if "shake" in fx:
+    if fx in ("shockwave", "giant_impact", "grayscale_flash"):
         # Drum drop with a short noisy attack. Stronger at peak zoom.
-        strength = 0.22 if shot["zoom"] >= 1.4 else 0.15
+        strength = 0.22 if fx == "giant_impact" else 0.15
         phase = 2 * np.pi * (54 * t + 4 * (1 - np.exp(-32 * t)))
         mix += strength * (np.sin(phase) + 0.35 * np.sin(2 * phase)) * np.exp(-7 * t)
         mix += 0.052 * noise * np.exp(-48 * t)
-    if "haki" in fx or "flash" in fx:
+    if fx != "none" or shot["camera"] == "dynamic_push":
         # Filtered air sweeps into the next cut.
         air = np.convolve(noise, np.ones(12) / 12, mode="same")
-        remaining = t[-1] - t
+        remaining = t
         mix += 0.12 * air * np.exp(-((remaining - 0.09) / 0.085) ** 2)
-    if "aura" in fx:
+    if fx == "purple_burst":
         swell = np.sin(np.pi * t / t[-1]) ** 2
         mix += 0.023 * swell * (np.sin(2*np.pi*110*t) + np.sin(2*np.pi*113*t))
     return mix
@@ -81,7 +81,7 @@ def main():
             wav.setparams((1, 2, RATE, samples, "NONE", "NONE"))
             wav.writeframes((mix * 32767).astype("<i2").tobytes())
         print(index, line)
-        cues.append([shot["caption"], shot["frames"], shot["effects"], shot["zoom"], line])
+        cues.append([shot["caption"], shot["frames"], shot["effect"], shot["camera"], line])
     (OUTPUT / "cues.json").write_text(json.dumps(cues) + "\n")
 
 

@@ -1,189 +1,358 @@
-import { Arm, Energy, motion, type Pose } from "./Pose";
-const ink = "#100e20";
-
-export function Fighter({
-  nyx,
-  frame,
-  pose,
-}: {
-  pose: Pose;
-  nyx: boolean;
-  frame: number;
-}) {
-  const light = nyx ? "#e8dbff" : "#ffce67";
-  const skin = nyx ? "#ffdbcf" : "#ffb66b";
-  const shade = nyx ? "#af688c" : "#c34a34";
-  const accent = nyx ? "#a977ff" : "#ff351d";
-  const { lean, tilt, lift } = motion(pose, frame);
-  const fx = { pose, frame, light, accent };
-  const eyeHeight =
-    pose === "guard"
-      ? 0.56
-      : pose === "attack"
-        ? 0.74
-        : pose === "powerup"
-          ? 1.27
-          : 1;
-  const wind = Math.sin(frame * 0.22) * 13;
+import type { Beat } from "./story";
+export type Vec = [number, number, number];
+type PartProps = {
+  at: Vec;
+  size: Vec;
+  c: string;
+  rot?: Vec;
+  shape?: "box" | "gem" | "spike";
+  lit?: boolean;
+};
+export function Part({
+  at,
+  size,
+  c,
+  rot,
+  shape = "box",
+  lit = false,
+}: PartProps) {
   return (
-    <g
-      transform={nyx ? "translate(1080 0) scale(-1 1)" : undefined}
-      stroke={ink}
-      strokeWidth={9}
-      strokeLinejoin="round"
-      fill={ink}
-    >
-      <Energy {...fx} />
-      <g transform={`translate(0 ${lift}) rotate(${lean} 420 850)`}>
-        <g transform={`rotate(${tilt} 444 590)`}>
-          {/* Back hair and streaming fabric */}
-          {nyx && (
-            <g transform={`rotate(${wind * 0.22} 430 300)`}>
-              <path
-                fill="#9875dc"
-                d="M440 310Q250 20 -300 500Q80 354 212 394L-120 590Q120 566 283 466L-30 810Q415 640 440 310Z"
+    <mesh position={at} scale={size} rotation={rot}>
+      {shape === "box" ? (
+        <boxGeometry />
+      ) : shape === "gem" ? (
+        <dodecahedronGeometry args={[0.5]} />
+      ) : (
+        <coneGeometry args={[0.5, 1, 5]} />
+      )}
+      {lit ? (
+        <meshBasicMaterial color={c} />
+      ) : (
+        <meshLambertMaterial flatShading color={c} />
+      )}
+    </mesh>
+  );
+}
+export const gold = "#ffb12b",
+  purple = "#bf79ff";
+const ink = "#17182e",
+  slate = "#383850";
+export function Fighter({
+  spec,
+  nyx,
+  pos,
+  t,
+  f,
+}: {
+  spec: Beat["fighterA"];
+  nyx: boolean;
+  pos: Vec;
+  t: number;
+  f: number;
+}) {
+  const { pose, aura, scale } = spec;
+  const run = pose === "dash",
+    hit = pose === "impact_knockback",
+    down = pose === "defeated",
+    guard = pose === "block",
+    cast = pose === "beam_or_orb";
+  const punch = pose === "strike" ? Math.exp(-3.2 * t) : 0;
+  const stride = Math.sin(f * 0.45),
+    breath = Math.sin(f * 0.14);
+  const lean = down
+    ? 0
+    : hit
+      ? -0.7 * Math.sin(t * 2.5)
+      : run
+        ? 0.65
+        : guard
+          ? 0.28
+          : cast
+            ? -0.14
+            : 0.1 + 0.32 * punch;
+  const hot = nyx ? purple : gold,
+    cloth = nyx ? "#7335d6" : "#f14020",
+    hair = nyx ? "#eee3ff" : "#262035";
+  const facing = nyx ? -1 : 1;
+  const height = down
+    ? 0.33
+    : hit
+      ? 1.02 + 0.6 * Math.sin(Math.PI * t)
+      : run
+        ? 0.83 + 0.09 * Math.abs(stride)
+        : guard
+          ? 0.86
+          : 0.99 + 0.026 * breath;
+  return (
+    <group position={pos} scale={scale}>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.014, 0]}
+        scale={[0.86, 0.44, 1]}
+      >
+        <circleGeometry args={[1, 24]} />
+        <meshBasicMaterial
+          color="#100e23"
+          transparent
+          opacity={hit ? 0.22 : 0.52}
+        />
+      </mesh>
+      <group rotation={[0, facing * (run ? 1.42 : 1.12 + 0.21 * punch), 0]}>
+        {aura !== "none" &&
+          Array.from({ length: 10 }, (_, i) => {
+            const y = (i * 0.67 + f * 0.057) % 2.6;
+            return (
+              <Part
+                key={i}
+                at={[
+                  Math.cos(i * 2.4) * 0.66,
+                  y,
+                  -0.44 + Math.sin(i * 2.4) * 0.39,
+                ]}
+                size={[0.055, 0.24 + 0.4 * (1 - y / 2.6), 0.055]}
+                rot={[-(run ? 1.18 : 0.2), 0, 0]}
+                shape="spike"
+                c={aura === "ember" ? gold : purple}
+                lit
               />
-              <path d="M395 311Q134 236 -76 423Q160 316 265 391L107 461Z" />
-            </g>
-          )}
-          <path
-            fill={shade}
-            d="M337 445L230 740L-330 980V1800H1300L1100 1050L638 823L583 586Z"
-          />
-          <path d="M330 483L270 680L596 815L586 636Z" />
-          {/* Face */}
-          <path
-            fill={skin}
-            d="M274 337Q333 76 626 192L743 346L721 459L782 537L731 549L728 585L703 596L721 611L681 687Q666 708 633 696L489 633L373 532Z"
-          />
-          <path
-            fill={shade}
-            stroke="none"
-            d="M324 344L715 327L674 401L540 450L484 521L575 502L505 550L591 642L685 674L658 698L491 628L346 536Z"
-          />
-          <path
-            fill={light}
-            stroke="none"
-            d="M736 374L710 461L774 534L743 518L694 467Z"
-          />
-          <path
-            d="M729 548L685 539L711 561ZM716 589L639 584L688 596Z"
-            strokeWidth="3"
-          />
-          <path
-            fill={shade}
-            d="M448 475Q363 367 345 463Q354 559 438 554L458 523Z"
-          />
-          <path d="M373 464Q386 432 426 491L395 481L421 531Z" strokeWidth="3" />
-          {pose === "hit" ? (
-            <path d="M531 418L693 450L555 464L640 447ZM540 374L700 425L650 418Z" />
-          ) : (
-            <g
-              transform={`translate(0 441) scale(1 ${eyeHeight}) translate(0 -441)`}
+            );
+          })}
+        <group position={[0, height, 0]} rotation={[down ? -1.53 : 0, 0, 0]}>
+          {[-1, 1].map((side) => {
+            const bend = down
+              ? 0.1
+              : run
+                ? 0.83 + 0.45 * side * stride
+                : guard
+                  ? 0.86
+                  : 0.46;
+            const kick = down
+              ? 0
+              : hit
+                ? -0.74
+                : run
+                  ? side * stride * 0.94 - 0.36
+                  : side * 0.47 - bend * 0.5;
+            return (
+              <group
+                key={side}
+                position={[0.16 * side, 0, 0]}
+                rotation={[kick, 0, 0.16 * side]}
+              >
+                <Part
+                  at={[0, -0.25, 0]}
+                  size={[0.34, 0.63, 0.39]}
+                  c={slate}
+                  shape="gem"
+                />
+                <group position={[0, -0.48, 0]} rotation={[bend, 0, 0]}>
+                  <Part at={[0, -0.2, 0]} size={[0.235, 0.46, 0.244]} c={ink} />
+                  <Part
+                    at={[0, -0.13, 0.09]}
+                    size={[0.25, 0.09, 0.115]}
+                    c={cloth}
+                  />
+                  <Part
+                    at={[0, -0.435, 0.071]}
+                    size={[0.27, 0.185, 0.41]}
+                    c={ink}
+                  />
+                </group>
+              </group>
+            );
+          })}
+          <group rotation={[lean, facing * (0.24 - 0.52 * punch), 0]}>
+            <Part
+              at={[0, 0.41, 0]}
+              size={[0.92, 1.19, 0.61]}
+              c={nyx ? "#312750" : "#34334b"}
+              shape="gem"
+            />
+            <Part at={[0, 0.1, 0]} size={[0.66, 0.17, 0.51]} c={cloth} />
+            <Part
+              at={[0, 0.55, 0.26]}
+              size={[0.19, 0.19, 0.065]}
+              c={hot}
+              rot={[0, 0, 0.785]}
+              lit
+            />
+            {/* Scarf tails trail the torso, oscillating independently. */}
+            {[0, 1].map((i) => (
+              <group
+                key={i}
+                position={[0, 0.88, -0.2]}
+                rotation={[0.22 + i * 0.29 - 0.14 * breath - lean, i * 0.35, 0]}
+              >
+                <Part at={[0, 0, -0.59]} size={[0.21, 0.07, 1.25]} c={cloth} />
+                <Part
+                  at={[0, 0.05, -1.31]}
+                  size={[0.18, 0.05, 0.38]}
+                  rot={[0.31 + 0.22 * stride, 0, 0]}
+                  c={hot}
+                />
+              </group>
+            ))}
+            <group
+              position={[0, 1.22, 0]}
+              rotation={[
+                -lean * 0.74 + (guard ? 0.22 : 0),
+                -facing * 0.29,
+                hit ? 0.22 : 0,
+              ]}
             >
-              <path fill="white" d="M525 398L698 434L649 477L579 459Z" />
-              <path
-                fill={accent}
-                d="M615 418L675 431Q670 481 632 467Q611 460 615 418Z"
+              <Part
+                at={[0, 0, 0]}
+                size={[0.88, 0.95, 0.87]}
+                c="#ffbc8a"
+                shape="gem"
               />
-              <ellipse
-                fill={pose === "powerup" ? "white" : ink}
-                cx="645"
-                cy="444"
-                rx="7"
-                ry="17"
+              <Part
+                at={[0, -0.145, 0.19]}
+                size={[0.85, 0.52, 0.61]}
+                c={ink}
+                shape="gem"
               />
-              <circle cx="657" cy="441" r="7" fill="white" stroke="none" />
-              <path
-                transform={`rotate(${pose === "attack" ? 9 : pose === "guard" ? 5 : 0} 695 426)`}
-                d="M506 371L699 425L712 409L701 441L551 415ZM556 475L602 484L579 486Z"
-                strokeWidth="3"
+              <Part
+                at={[0, -0.36, 0]}
+                size={[0.91, 0.36, 0.88]}
+                c={cloth}
+                shape="gem"
               />
-              {pose === "powerup" && (
-                <path
-                  stroke="none"
-                  fill="white"
-                  d="M563 442L643 433L915 441L648 451Z"
+              <Part
+                at={[0, 0.235, -0.08]}
+                size={[1, 0.76, 1]}
+                c={hair}
+                shape="gem"
+              />
+              {Array.from({ length: 9 }, (_, i) => (
+                <Part
+                  key={i}
+                  shape="spike"
+                  at={[
+                    0.33 * Math.cos(i * 2.4),
+                    0.44 + 0.08 * Math.sin(i),
+                    0.31 * Math.sin(i * 2.4) - 0.15,
+                  ]}
+                  size={[0.42, nyx ? 0.53 : 0.72, 0.44]}
+                  rot={[-0.48 - 0.07 * breath, 0, -0.52 * Math.cos(i * 2.4)]}
+                  c={hair}
+                />
+              ))}
+              {nyx && (
+                <Part
+                  shape="spike"
+                  at={[0, -0.04, -0.63]}
+                  size={[0.55, 1.48, 0.56]}
+                  rot={[2.54 + 0.13 * breath, 0, 0]}
+                  c="#cab3ff"
                 />
               )}
-            </g>
-          )}
-          {nyx ? (
-            <>
-              <path
-                fill={ink}
-                d="M464 486L731 510L760 554L698 717L482 668L405 543Z"
-              />
-              <path
-                fill="#593897"
-                stroke="none"
-                d="M517 520L725 523L747 557L661 636L707 564Z"
-              />
-              <path
-                fill={light}
-                d="M740 407L671 281L525 489L551 367L429 578L433 430L294 713L320 493L160 617L213 468L109 503Q179 408 184 281Q230 24 531 79Q761 62 815 367L724 274Z"
-              />
-              <path
-                fill="#9778d2"
-                stroke="none"
-                d="M191 451L243 321L259 425L427 221L308 459L483 291L350 505L422 372L301 565L334 464L197 580L253 444Z"
-              />
-              <path
-                d="M492 147L405 326L513 191L458 304L569 167L527 188Z"
-                fill="#fff"
-                stroke="none"
-              />
-              <path d="M306 289L502 329M335 349L465 263" strokeWidth="17" />
-              <path fill={accent} d="M402 520L423 576L400 665L383 578Z" />
-            </>
-          ) : (
-            <>
-              <path d="M636 305L531 525L522 401L446 499L416 396L325 564L326 511L173 659L214 532L39 600L194 424L-13 446L189 321L42 238L270 253L144 76L346 193L311 5L463 133L575 -34L585 127L830 22L713 173L916 151L736 302L812 399Z" />
-              <path
-                stroke="none"
-                fill="#42304a"
-                d="M144 282L357 308L241 175L424 267L372 118L479 234L530 94L514 258L697 123L595 257L812 195L615 294L632 255L473 360L489 308L298 438L343 364L153 409L301 338Z"
-              />
-              <path
-                stroke={light}
-                strokeWidth="12"
-                fill="none"
-                d="M602 125L805 38L735 119M214 130L345 201M99 427L212 361"
-              />
-              <path
-                fill={shade}
-                stroke="none"
-                d="M595 352L619 409L608 405ZM635 479L660 555L624 479Z"
-              />
-              <path stroke={light} d="M391 534V605M414 540V591" />
-            </>
-          )}
-        </g>
-        {/* Jacket and high collar */}
-        <path d="M-300 905L261 683L624 761L928 850L1400 1230V1800H-300Z" />
-        <path
-          fill="#302542"
-          d="M-50 993L204 761L500 874L619 1113L289 897ZM719 844L889 914L1167 1270L850 1011L743 1468Z"
-        />
-        <g transform={`rotate(${wind * 0.18} 370 727)`}>
-          <path
-            fill={accent}
-            d="M452 703Q143 521 -305 625L-14 680L-215 799Q111 652 325 816Z"
-          />
-          <path
-            fill={nyx ? "#392666" : "#df201b"}
-            d="M131 689L172 549Q405 654 742 689L687 784L788 767L682 969L275 805Z"
-          />
-          <path
-            fill={accent}
-            stroke="none"
-            d="M182 572Q409 667 720 701L653 763L300 641L493 749L169 642Z"
-          />
-          <path d="M270 690L640 830L754 791L631 881Z" stroke="none" />
-          <path fill={light} stroke="none" d="M188 568L513 652L318 623Z" />
-        </g>
-      </g>
-      <Arm {...fx} />
-    </g>
+              {[-1, 1].map((side) => (
+                <group
+                  key={side}
+                  position={[side * 0.166, 0.058, 0.384]}
+                  rotation={[
+                    0,
+                    side * 0.33,
+                    side * (hit ? -0.18 : 0.17 + punch * 0.1),
+                  ]}
+                >
+                  <Part at={[0, 0, 0]} size={[0.29, 0.138, 0.075]} c={ink} />
+                  <Part
+                    at={[0, -0.013, 0.042]}
+                    size={[0.206, hit || down ? 0.012 : 0.061, 0.02]}
+                    c={cast ? "white" : hot}
+                    lit
+                  />
+                  <Part
+                    at={[side * 0.16, 0.11, -0.11]}
+                    size={[0.14, 0.48, 0.21]}
+                    shape="spike"
+                    rot={[0.24, 0, 3.06]}
+                    c={hair}
+                  />
+                </group>
+              ))}
+            </group>
+            {[-1, 1].map((side) => {
+              const lead = side === -facing;
+              const thrust = lead ? punch : 0;
+              const swing = cast
+                ? -1.52
+                : guard
+                  ? -0.94
+                  : hit
+                    ? 0.95
+                    : run
+                      ? side * stride * 1.24
+                      : (lead ? -0.57 : -0.16) - thrust * 1.4;
+              const elbow = cast
+                ? -0.3
+                : guard
+                  ? -1.88
+                  : hit
+                    ? -0.25
+                    : run
+                      ? -1.03
+                      : -1.38 * (1 - thrust);
+              return (
+                <group
+                  key={side}
+                  position={[side * 0.4, 0.69, 0]}
+                  rotation={[swing, 0, side * 0.14]}
+                >
+                  <Part
+                    at={[0, 0, 0]}
+                    size={[0.47, 0.44, 0.47]}
+                    c={cloth}
+                    shape="gem"
+                  />
+                  <Part
+                    at={[0, -0.24, 0]}
+                    size={[0.236, 0.48, 0.25]}
+                    c={slate}
+                  />
+                  <group position={[0, -0.43, 0]} rotation={[elbow, 0, 0]}>
+                    <Part at={[0, -0.2, 0]} size={[0.28, 0.38, 0.29]} c={ink} />
+                    <Part
+                      at={[0, -0.31, 0]}
+                      size={[0.3, 0.086, 0.3]}
+                      c={hot}
+                      lit
+                    />
+                    <Part
+                      at={[0, -0.48, 0]}
+                      size={[0.405, 0.44, 0.42]}
+                      c={cloth}
+                      shape="gem"
+                    />
+                  </group>
+                </group>
+              );
+            })}
+          </group>
+        </group>
+        {cast && (
+          <group
+            position={[0, 1.69, 1.05]}
+            scale={0.58 + 0.21 * t + 0.035 * stride}
+          >
+            <Part at={[0, 0, 0]} size={[1, 1, 1]} shape="gem" c="#fffada" lit />
+            {[0, 1, 2].map((i) => (
+              <mesh key={i} rotation={[i + f * 0.062, i * 2 + 0.04 * f, 0]}>
+                <torusGeometry args={[0.61, 0.048, 5, 28]} />
+                <meshBasicMaterial color={hot} />
+              </mesh>
+            ))}
+          </group>
+        )}
+        {guard && (
+          <mesh position={[0, 1.67, 0.86]} rotation={[0, 0, f * 0.03]}>
+            <torusGeometry args={[0.68, 0.037, 5, 6]} />
+            <meshBasicMaterial color={hot} />
+          </mesh>
+        )}
+      </group>
+    </group>
   );
 }
