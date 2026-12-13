@@ -25,12 +25,12 @@ function Terrain({
   }, [camera, t, rush, ruins]);
   return (
     <>
-      <fog attach="fog" args={["#bff6ff", 12, 35]} />
+      <fog attach="fog" args={["#ffcfad", 12, 35]} />
       <hemisphereLight args={["#fffcea", "#b6d3ff", 2]} />
       <directionalLight intensity={2.05} position={[-6, 10, 5]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[90, 90]} />
-        <meshBasicMaterial color="#9add50" />
+        <meshBasicMaterial color="#8db326" />
       </mesh>
       {range(15).map((i) => (
         <mesh
@@ -41,7 +41,7 @@ function Terrain({
         >
           <coneGeometry args={[1, 1, 6]} />
           <meshLambertMaterial
-            color={i % 2 ? "#2f9999" : "#557cc7"}
+            color={i % 2 ? "#a38284" : "#cc9080"}
             flatShading
           />
         </mesh>
@@ -50,7 +50,7 @@ function Terrain({
         <group
           key={i}
           position={[
-            (i % 2 ? 1 : -1) * (3.1 + i * 0.71),
+            (i % 2 ? 1 : -1) * (2.45 + i * 0.71),
             0,
             -2 - ((i * 7) % 9),
           ]}
@@ -69,7 +69,7 @@ function Terrain({
               <dodecahedronGeometry args={[k ? 0.86 : 1.36]} />
               <meshLambertMaterial
                 flatShading
-                color={k ? "#27994a" : "#72cf38"}
+                color={k ? "#18364a" : "#386154"}
               />
             </mesh>
           ))}
@@ -93,7 +93,7 @@ function Terrain({
           />
         </mesh>
       ))}
-      {range(36).map((i) => (
+      {range(230).map((i) => (
         <group
           key={i}
           position={[((i * 13.83) % 15) - 7.5, 0.04, 5 - ((i * 7.9) % 8)]}
@@ -103,8 +103,8 @@ function Terrain({
             <meshBasicMaterial color="#368944" />
           </mesh>
           <mesh position={[0, 0.21, 0]}>
-            <octahedronGeometry args={[0.085]} />
-            <meshBasicMaterial color={["#fff5ac", "#ff6589", "white"][i % 3]} />
+            <octahedronGeometry args={[0.049]} />
+            <meshBasicMaterial color={["#fff5ac", "#ffbe14", "white"][i % 3]} />
           </mesh>
         </group>
       ))}
@@ -120,7 +120,7 @@ function Terrain({
                   8,
                 ]}
               />
-              <meshLambertMaterial color="#ffe5bc" flatShading />
+              <meshLambertMaterial color="#bf917b" flatShading />
             </mesh>
           ))}
         </group>

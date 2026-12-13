@@ -126,13 +126,11 @@ export function Cutaway({
   f,
   t,
   inside,
-  sign,
 }: {
   scene: string;
   f: number;
   t: number;
   inside: boolean;
-  sign: boolean;
 }) {
   return (
     <>
@@ -161,36 +159,48 @@ export function Cutaway({
             d="M560 790L58 362L58 424ZM560 790L1025 300L1025 433ZM560 790L1025 900L1025 1058ZM560 790L140 1286H345Z"
           />
           <text x="103" y="402" fontSize="74" fill={ink}>
-            {sign ? "THE TELL" : "TRAINING DAY"}
+            WANO • KAIDO
           </text>
           <g transform="translate(283 1190) scale(.84)">
-            <Fighter
-              f={f}
-              pose={sign ? "hand_sign" : "hands_out"}
-              nyx={!sign}
-              t={t}
-            />
+            <Fighter f={f} pose="hands_out" luffy t={t} />
           </g>
-          {sign ? (
-            <g transform="translate(806 1200) scale(-.76 .76)">
-              <Fighter f={f} nyx pose="laughing" t={t} />
-            </g>
-          ) : (
-            <g
-              transform={`rotate(${Math.sin(f * 0.31) * 9} 758 571)`}
-              stroke={ink}
-              strokeWidth="13"
-              fill="#8095ad"
-            >
-              <path d="M711 566V484H799V566M606 893Q659 869 655 668Q658 523 751 546Q875 520 875 699Q876 849 936 893Z" />
-              <circle cx="765" cy="921" r="39" />
-              <path
-                stroke="white"
-                fill="none"
-                d="M589 614Q523 700 587 790M930 614Q997 700 932 790"
-              />
-            </g>
-          )}
+          <g
+            transform={`translate(${747 + t * 29} 803) rotate(${Math.sin(f * 0.23) * 3})`}
+            stroke={ink}
+            strokeWidth="9"
+            strokeLinejoin="round"
+          >
+            <path
+              fill="#382642"
+              d="M-144 -231Q-244 -23 -208 373H223Q237 -79 133 -229Z"
+            />
+            <path
+              fill="#ca824f"
+              d="M-199 -54Q-160 -207 0 -142Q216 -217 186 29L132 173H-121Z"
+            />
+            <path
+              fill="#784265"
+              d="M-164 138H165L215 344H13L0 231L-7 344H-209Z"
+            />
+            <path
+              fill="#dad1ae"
+              d="M-88 -221Q-226 -193 -233 -356Q-162 -271 -59 -306ZM91 -222Q233 -193 229 -356Q165 -267 59 -306Z"
+            />
+            <path
+              fill="#c58049"
+              d="M-103 -229Q-97 -360 87 -289L115 -193L49 -127H-61Z"
+            />
+            <path
+              d="M-92 -239L-24 -215M71 -238L18 -211M-7 -189Q-101 -220 -136 -86Q-51 -171 -7 -159Q54 -201 142 -79Q112 -219 -7 -189"
+              fill="#241d2a"
+            />
+            <path
+              stroke="#ebc49e"
+              fill="none"
+              d="M66 -94q26 44 53 0q26 44 53 0M41 -55q26 44 53 0q26 44 53 0M65 -16q26 44 53 0q26 44 53 0"
+            />
+            <Orb x={-41} y={-15} r={26 + 57 * t} hue="#e92b3d" />
+          </g>
         </g>
       ) : (
         <>

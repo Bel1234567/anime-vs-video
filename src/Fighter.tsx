@@ -1,7 +1,6 @@
 import type { Beat } from "./story";
 const ink = "#100f1b";
-const violet = "#713ada",
-  red = "#f23e25";
+const violet = "#241a36";
 export function Fist({
   color = violet,
   grab = false,
@@ -12,7 +11,7 @@ export function Fist({
   return (
     <g stroke={ink} strokeWidth={7} strokeLinejoin="round" fill={color}>
       <path d="M-68 -36L-16 -59L40 -51L62 -17L53 32L14 54L-55 35Z" />
-      <path fill="#291833" d="M-60 5L45 -2L47 29L10 48L-50 30Z" />
+      <path fill="#10052c44" d="M-60 5L45 -2L47 29L10 48L-50 30Z" />
       {[0, 1, 2, 3].map((i) => (
         <rect
           key={i}
@@ -53,24 +52,22 @@ export function Steam({ f }: { f: number }) {
 }
 // Local origin sits between the boots. Both rigs face right before mirroring.
 export function Fighter({
-  nyx = false,
+  luffy = false,
   pose,
   f,
   t,
   draw = 1,
   charging = false,
 }: {
-  nyx?: boolean;
-  pose: Beat["kai"];
+  luffy?: boolean;
+  pose: Beat["gojo"];
   f: number;
   t: number;
   draw?: number;
   charging?: boolean;
 }) {
-  const skin = nyx ? "#b9613c" : "#ffb373",
-    shadow = nyx ? "#80384a" : "#da6542";
-  const cloth = nyx ? violet : red,
-    trim = nyx ? "#4bf2da" : "#ffd138";
+  const skin = luffy ? "#eda569" : "#f7d5cc",
+    cloth = luffy ? "#fffaff" : "#191935";
   const laugh = pose === "laughing",
     hurt = pose === "knocked_back",
     sign = pose === "hand_sign",
@@ -117,12 +114,12 @@ export function Fighter({
     const d = `M${side * 73} -411 Q${side * 175} ${pocket ? -310 : -360} ${x} ${y}`;
     return (
       <g>
-        {[ink, cloth].map((c, i) => (
+        {[ink, luffy ? skin : cloth].map((c, i) => (
           <path
             key={c}
             d={d}
             stroke={c}
-            strokeWidth={i ? 62 : 83}
+            strokeWidth={i ? 43 : 56}
             fill="none"
             strokeLinecap="round"
           />
@@ -140,7 +137,7 @@ export function Fighter({
             </g>
           ) : (
             <g transform={`scale(${0.65 * draw}) rotate(${far ? -35 : -80})`}>
-              <Fist color={cloth} />
+              <Fist color={skin} />
             </g>
           )}
         </g>
@@ -150,143 +147,188 @@ export function Fighter({
   return (
     <g
       stroke={ink}
-      strokeWidth={10}
+      strokeWidth={6}
       strokeLinejoin="round"
       strokeLinecap="round"
       fill={skin}
     >
-      {nyx && <Steam f={f} />}
+      {luffy && <Steam f={f} />}
       {[-1, 1].map((side) => (
         <g
           key={side}
-          transform={`translate(${side * 51} -222) rotate(${-side * (12 + (hurt ? 23 : 0))})`}
+          transform={`translate(${side * 39} -229) rotate(${-side * (luffy ? 22 : 7) - (hurt ? side * 29 : 0)})`}
         >
+          <path fill={luffy ? skin : cloth} d="M-34 0H35L24 218H-25Z" />
           <path
-            fill={nyx ? "#342248" : "#243452"}
-            d="M-53 -9L54 -14L64 96L39 128L38 200L-35 200L-41 134L-61 103Z"
+            fill={luffy ? "#a75226" : "#101023"}
+            d="M-25 202H24Q30 222 69 219Q83 223 75 239H-30Z"
           />
-          <path fill={cloth} d="M-41 158H40L60 198L86 206L88 232H-51Z" />
-          <path d="M-46 219H83" stroke="white" strokeWidth="10" />
-          <path fill={trim} d="M-42 123L40 113L38 139L-41 149Z" />
+          {luffy && (
+            <>
+              <path fill={cloth} d="M-42 -15H44L40 110H-45Z" />
+              <path
+                fill={cloth}
+                d="M-45 88Q-66 93 -45 119Q-31 136 -10 122Q15 140 27 120Q71 127 43 88Z"
+              />
+              <path d="M10 208L40 222" />
+            </>
+          )}
         </g>
       ))}
       <g transform={`translate(0 ${-bounce}) rotate(${tilt} 0 -240)`}>
-        {nyx && (
-          <g transform={`rotate(${wave * 10} -84 -656)`}>
-            <path
-              fill="#432469"
-              d="M-71 -689Q-249 -782 -211 -572Q-172 -414 -264 -373Q-39 -389 -126 -619L-51 -601Z"
-            />
-            <path fill={trim} d="M-125 -707L-69 -681L-98 -619L-153 -652Z" />
+        {luffy && (
+          <g transform="rotate(-16 -85 -365)">
+            <ellipse cx="-85" cy="-365" rx="56" ry="114" fill="#ffd254" />
+            <path d="M-138 -390L-123 -321" stroke="#d42a28" strokeWidth="18" />
           </g>
         )}
         {arm(true)}
         <path
           fill={cloth}
-          d="M-100 -426Q-32 -490 88 -437L104 -301L125 -190L20 -207L-5 -251L-18 -201L-125 -169L-87 -318Z"
+          d="M-86 -424Q0 -476 80 -427L78 -289L93 -201L-98 -201L-73 -302Z"
         />
-        <path fill={ink} d="M-47 -426L52 -309L88 -438L53 -222L13 -221Z" />
-        <path fill={trim} d="M-103 -273L100 -286L109 -245L-109 -228Z" />
-        <path
-          fill={trim}
-          d={`M-32 -470L-228 ${-454 + wave * 26}L-188 -428L-259 -413L-43 -414Z`}
-        />
-        <path fill={trim} d="M-120 -478L93 -487L109 -410L-73 -390Z" />
+        {luffy ? (
+          <>
+            <path d="M-35 -439L51 -443L32 -250L-9 -250Z" />
+            <path stroke="#ad543e" d="M-10 -390L31 -332M24 -388L-5 -336" />
+            <path
+              fill="#ad52d6"
+              d={`M-80 -269L83 -277L86 -235L-72 -224Q-166 ${-160 + wave * 31} -214 -212Q-158 -215 -80 -269Z`}
+            />
+          </>
+        ) : (
+          <path
+            fill="none"
+            stroke="#343052"
+            d="M54 -440L14 -392V-209M-64 -245L-40 -279"
+          />
+        )}
         {arm(false)}
         <g
-          transform={`translate(0 -568) rotate(${laugh ? -15 : hurt ? -12 : sign ? 9 : -3})`}
+          transform={`translate(0 -568) rotate(${laugh ? -20 + wave * 6 : hurt ? -13 : sign ? 9 : -3})`}
         >
-          <path d="M-123 -60Q32 -203 122 -69L125 30L153 52L122 61Q116 152 16 143L-77 96Z" />
+          <path d="M-112 -43Q-88 -153 56 -123Q152 -88 130 42Q127 135 32 143Q-89 141 -112 44Z" />
           <path
-            fill={shadow}
             stroke="none"
-            d="M-91 27L-46 -25L-26 69L50 139L19 137L-76 89Z"
+            fill="#76304832"
+            d="M-111 -24Q-49 108 96 119Q-29 201 -111 44Z"
           />
-          <path d="M-81 24C-145 -39 -172 68 -85 78" />
-          <path fill="none" d="M-118 35L-98 47" />
-          {nyx ? (
+          <ellipse cx="-102" cy="29" rx="26" ry="34" />
+          <path d="M-114 20L-99 33" />
+          {luffy ? (
             <>
               <path
-                fill="#40265f"
-                d="M-104 31Q-201 -45 -115 -136Q-112 -219 -15 -184Q85 -215 145 -113Q187 -89 149 -54Q95 -40 62 -97Q48 -24 -46 -11L-26 -63L-94 61Z"
+                fill="#fcf7ff"
+                d="M-117 0C-225 25 -147 -51 -193 -77Q-161 -90 -156 -68C-222 -192 -78 -121 -127 -217Q-49 -217 -60 -164C-47 -251 49 -201 12 -272C114 -244 36 -160 113 -184Q133 -198 119 -221C193 -172 104 -152 162 -119Q224 -98 159 -40Q177 -5 134 4Q128 -76 65 -56C-44 -19 -11 -125 -83 -66Q-66 -6 -117 0Z"
               />
               <path
-                fill="#9151ea"
-                stroke="none"
-                d="M-132 -54Q-88 -172 -14 -150Q83 -181 123 -97L67 -123L52 -88L-10 -112L-60 -68L-51 -120Z"
+                fill="none"
+                stroke="#d0c4ee"
+                strokeWidth="14"
+                d="M-149 -38Q-107 -41 -126 -86M-47 -127C-33 -191 70 -161 34 -113Q6 -86 -7 -115M75 -96Q149 -133 148 -84"
               />
-              <circle cx="-106" cy="79" r="14" fill={trim} />
-            </>
-          ) : (
-            <>
-              <path
-                fill={ink}
-                d="M-90 59L-132 -5L-187 -19L-137 -55L-211 -129L-102 -101L-132 -195L-37 -143L-24 -223L32 -155L125 -195L98 -131L185 -132L122 -54L44 -77L-29 -16L-20 -70Z"
-              />
-              <path
-                fill="#414368"
-                stroke="none"
-                d="M-138 -91L-48 -74L-85 -143L-4 -94L5 -146L30 -111L82 -148L55 -94L-6 -90L-95 -38Z"
-              />
-              <path fill={trim} d="M-138 -52L-57 -66L-82 -27L-135 -15Z" />
-            </>
-          )}
-          {[-1, 1].map((side) => (
-            <g
-              key={side}
-              transform={`translate(${side === 1 ? 99 : 12} 14) scale(${side === 1 ? 0.54 : 1} 1)`}
-            >
-              {laugh || hurt ? (
-                <path
-                  d={
-                    hurt
-                      ? "M-30 -13L24 18M-30 18L24 -13"
-                      : "M-36 13Q-4 -34 34 7"
-                  }
-                  fill="none"
-                />
-              ) : (
-                <>
-                  <path fill="white" d="M-46 -25L41 -8Q19 55 -24 21Z" />
-                  <ellipse fill={ink} cx="17" cy="6" rx="12" ry="19" />
-                  <circle stroke="none" fill="white" cx="21" cy="0" r="5" />
+              {[-1, 1].map((i) => (
+                <g
+                  key={i}
+                  transform={`translate(${i === 1 ? 99 : 3} 19) scale(${i === 1 ? 0.68 : 1} 1)`}
+                >
+                  {laugh || hurt ? (
+                    <path fill="none" d="M-38 10Q0 -32 37 8" />
+                  ) : (
+                    <>
+                      <ellipse rx="39" ry="42" fill="white" />
+                      <circle cx="9" r="23" fill="#f55263" />
+                      <circle cx="10" r="10" />
+                      <circle cx="4" cy="-8" r="6" fill="white" stroke="none" />
+                    </>
+                  )}
                   <path
-                    strokeWidth="14"
-                    d={pocket ? "M-40 -38L30 -32" : "M-43 -54L33 -25"}
+                    fill="white"
+                    d="M-43 -50Q-56 -59 -39 -69Q-24 -84 -10 -73Q9 -97 21 -72Q58 -73 38 -56Q11 -41 -43 -50Z"
+                  />
+                  <path
+                    fill="none"
+                    strokeWidth="4"
+                    d="M-13 -64Q1 -80 9 -63L2 -59"
+                  />
+                </g>
+              ))}
+              <path
+                d="M-62 57L-24 70M-50 54L-54 66M-34 60L-37 72"
+                strokeWidth="4"
+              />
+              <path
+                fill={laugh ? "#491d35" : "white"}
+                d={
+                  laugh
+                    ? "M-58 75Q37 96 117 63Q26 215 -58 75Z"
+                    : "M-53 75Q26 100 119 65Q61 159 -53 75Z"
+                }
+              />
+              {laugh && (
+                <>
+                  <path
+                    fill="white"
+                    d="M-56 75Q46 94 115 64L96 88Q33 117 -34 95Z"
+                  />
+                  <path
+                    stroke="none"
+                    fill="#ef7782"
+                    d="M-3 119Q28 98 69 115Q35 144 -3 119Z"
                   />
                 </>
               )}
-            </g>
-          ))}
-          {laugh ? (
-            <>
-              <path
-                fill="#451a34"
-                d="M-28 63Q43 80 105 51Q97 130 47 129Q-9 126 -28 63Z"
-              />
-              <path
-                fill="white"
-                d="M-26 64Q38 81 105 52L92 79Q41 102 -12 86Z"
-              />
-              <path
-                fill="#ff6c77"
-                stroke="none"
-                d="M14 110Q57 87 75 113Q47 137 14 110Z"
-              />
             </>
           ) : (
-            <path
-              fill={hurt || reach ? "white" : "none"}
-              d={
-                hurt || reach
-                  ? "M22 83L100 72L92 97L30 104Z"
-                  : pocket
-                    ? "M31 80Q60 99 93 74"
-                    : "M39 86L94 77"
-              }
-            />
+            <>
+              <path
+                fill="#e4e1ff"
+                d="M-99 14L-193 -53L-141 -55L-235 -145L-144 -124L-173 -185L-74 -150L-84 -231L-11 -188L14 -251L47 -178L97 -202L99 -153L156 -163L136 -115L173 -65L110 -36Z"
+              />
+              <path
+                fill="#b9b6e2"
+                stroke="none"
+                d="M-102 3L-184 -117L-80 -64L-123 -151L-15 -82L-22 -154L30 -80L69 -147L92 -55Z"
+              />
+              <path
+                stroke="#9994c5"
+                strokeWidth="4"
+                d="M-92 -161L-42 -105M-13 -190L13 -125M0 -186L21 -132M79 -156L103 -103"
+              />
+              <path
+                fill="#0e0b21"
+                d="M-131 -50Q-32 -97 135 -64L152 31Q68 48 -98 42Z"
+              />
+              <path
+                fill="none"
+                stroke="#34304f"
+                strokeWidth="4"
+                d="M-121 -39Q-54 -9 136 -38M-87 18Q34 -1 146 10M-55 -42L-22 17"
+              />
+              <path
+                fill={hurt ? "#6d2031" : "none"}
+                d={
+                  hurt
+                    ? "M61 77Q109 55 101 91Q78 115 61 77Z"
+                    : pocket
+                      ? "M52 86Q89 101 105 73"
+                      : "M54 87L96 82"
+                }
+              />
+            </>
           )}
         </g>
+        {luffy ? (
+          <path
+            fill="#f4efff"
+            d="M-76 -395Q-164 -392 -142 -450Q-134 -481 -83 -456Q-57 -476 -21 -447Q26 -430 84 -462Q150 -496 141 -446Q134 -409 87 -414Q37 -352 -8 -386Q-45 -352 -76 -395Z"
+          />
+        ) : (
+          <>
+            <path fill={cloth} d="M-106 -503L94 -426L89 -385L-87 -411Z" />
+            <circle cx="64" cy="-412" r="9" fill="#f7b934" />
+          </>
+        )}
       </g>
     </g>
   );

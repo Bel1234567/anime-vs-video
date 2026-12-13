@@ -12,7 +12,7 @@ const poses = [
   "knocked_back",
 ];
 const scenes =
-  "wide kai rush gap nyx memory map hit orbs fuse blast ruins grab sign giant fall flight win".split(
+  "wide eyes fingers future red repel vista gojo rush gap luffy memory map hit orbs fuse blast ruins grab sign giant fall flight win".split(
     " ",
   );
 if (shots.length !== cues.length)
@@ -22,8 +22,8 @@ shots.forEach((s, i) => {
     wav = readFileSync(`public/audio/${i}.wav`);
   if (
     !scenes.includes(s.scene) ||
-    !poses.includes(s.kai) ||
-    !poses.includes(s.nyx) ||
+    !poses.includes(s.gojo) ||
+    !poses.includes(s.luffy) ||
     !Number.isSafeInteger(s.frames) ||
     s.frames < 1 ||
     !s.narration.trim() ||

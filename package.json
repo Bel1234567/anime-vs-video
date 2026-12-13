@@ -4,16 +4,21 @@
   "scripts": {
     "preview": "remotion studio src/index.tsx",
     "build": "tsc --noEmit && remotion bundle src/index.tsx",
-    "render": "remotion render src/index.tsx Versus out/versus.mp4 --gl=angle-egl",
-    "still": "remotion still src/index.tsx Versus out/poster.png --frame=20 --gl=angle-egl",
+    "render": "remotion render src/index.tsx Versus out/versus.mp4 --x264-preset=veryfast",
+    "still": "remotion still src/index.tsx Versus out/poster.png --frame=20",
     "audio": "python3 scripts/audio.py",
     "prebuild": "node scripts/check-audio.mjs",
     "prerender": "node scripts/check-audio.mjs",
-    "prepreview": "node scripts/check-audio.mjs"
+    "prepreview": "node scripts/check-audio.mjs",
+    "script": "node scripts/script.mjs",
+    "preaudio": "npm run script",
+    "plates": "remotion render src/plates.tsx Meadow public/meadow --sequence --image-format=png --gl=angle-egl --concurrency=1",
+    "effects": "ffmpeg -y -loglevel error -i out/versus.mp4 -i out/effects.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k -movflags +faststart out/versus-effects.mp4"
   },
   "dependencies": {
     "@fontsource/anton": "5.3.1",
     "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
     "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.549",
     "@remotion/three": "4.0.549",

@@ -1,793 +1,839 @@
 [
   {
-    "frames": 105,
-    "effect": "none",
-    "line": "Can Nicks punch through an endless gap?",
-    "words": [
-      {
-        "text": "CAN NYX",
-        "from": 0
-      },
-      {
-        "text": "PUNCH",
-        "from": 11
-      },
-      {
-        "text": "THROUGH AN",
-        "from": 22
-      },
-      {
-        "text": "ENDLESS",
-        "from": 31
-      },
-      {
-        "text": "GAP?",
-        "from": 43
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "none",
-    "line": "Kai bets she can't.",
-    "words": [
-      {
-        "text": "KAI",
-        "from": 0
-      },
-      {
-        "text": "BETS",
-        "from": 6
-      },
-      {
-        "text": "SHE CAN'T.",
-        "from": 14
-      }
-    ]
-  },
-  {
     "frames": 90,
-    "effect": "rush",
-    "line": "She throws a hundred punches.",
+    "effect": "none",
+    "line": "Can Go-Joe stop a punch before it lands?",
     "words": [
       {
-        "text": "SHE",
+        "text": "CAN GOJO",
         "from": 0
       },
       {
-        "text": "THROWS",
-        "from": 6
+        "text": "STOP",
+        "from": 17
       },
       {
-        "text": "A HUNDRED",
-        "from": 16
+        "text": "A PUNCH",
+        "from": 28
       },
       {
-        "text": "PUNCHES.",
-        "from": 27
+        "text": "BEFORE",
+        "from": 40
+      },
+      {
+        "text": "IT LANDS?",
+        "from": 50
       }
     ]
   },
   {
     "frames": 90,
     "effect": "barrier",
-    "line": "Every fist stops right here.",
+    "line": "With Infinity, nothing gets close.",
     "words": [
       {
-        "text": "EVERY",
+        "text": "WITH",
         "from": 0
       },
       {
-        "text": "FIST",
+        "text": "INFINITY,",
+        "from": 5
+      },
+      {
+        "text": "NOTHING",
+        "from": 32
+      },
+      {
+        "text": "GETS",
+        "from": 40
+      },
+      {
+        "text": "CLOSE.",
+        "from": 48
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "charge",
+    "line": "His Six Eyes catch every move.",
+    "words": [
+      {
+        "text": "HIS SIX",
+        "from": 0
+      },
+      {
+        "text": "EYES",
+        "from": 15
+      },
+      {
+        "text": "CATCH",
+        "from": 23
+      },
+      {
+        "text": "EVERY",
+        "from": 36
+      },
+      {
+        "text": "MOVE.",
+        "from": 45
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "steam",
+    "line": "But here comes Loo-fee in Gear Five!",
+    "words": [
+      {
+        "text": "BUT HERE",
+        "from": 0
+      },
+      {
+        "text": "COMES",
         "from": 8
       },
       {
-        "text": "STOPS",
-        "from": 16
+        "text": "LUFFY",
+        "from": 19
       },
       {
-        "text": "RIGHT",
-        "from": 27
+        "text": "IN GEAR",
+        "from": 30
       },
       {
-        "text": "HERE.",
+        "text": "FIVE!",
         "from": 38
       }
     ]
   },
   {
-    "frames": 105,
-    "effect": "barrier",
-    "line": "Look at that last inch of air.",
+    "frames": 90,
+    "effect": "steam",
+    "line": "Look at the steam rolling off him.",
     "words": [
       {
         "text": "LOOK",
         "from": 0
       },
       {
-        "text": "AT THAT",
+        "text": "AT THE",
         "from": 6
-      },
-      {
-        "text": "LAST",
-        "from": 17
-      },
-      {
-        "text": "INCH OF",
-        "from": 29
-      },
-      {
-        "text": "AIR.",
-        "from": 38
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "none",
-    "line": "His hands are still in his pockets.",
-    "words": [
-      {
-        "text": "HIS HANDS",
-        "from": 0
-      },
-      {
-        "text": "ARE STILL",
-        "from": 14
-      },
-      {
-        "text": "IN HIS",
-        "from": 28
-      },
-      {
-        "text": "POCKETS.",
-        "from": 35
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "steam",
-    "line": "So why is Nicks laughing?",
-    "words": [
-      {
-        "text": "SO",
-        "from": 0
-      },
-      {
-        "text": "WHY",
-        "from": 6
-      },
-      {
-        "text": "IS",
-        "from": 14
-      },
-      {
-        "text": "NYX",
-        "from": 20
-      },
-      {
-        "text": "LAUGHING?",
-        "from": 29
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "rush",
-    "line": "She's testing what the wall stops.",
-    "words": [
-      {
-        "text": "SHE'S",
-        "from": 0
-      },
-      {
-        "text": "TESTING",
-        "from": 8
-      },
-      {
-        "text": "WHAT THE",
-        "from": 21
-      },
-      {
-        "text": "WALL",
-        "from": 27
-      },
-      {
-        "text": "STOPS.",
-        "from": 36
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "crack",
-    "line": "Remember that stone bell at training?",
-    "words": [
-      {
-        "text": "REMEMBER",
-        "from": 0
-      },
-      {
-        "text": "THAT",
-        "from": 11
-      },
-      {
-        "text": "STONE",
-        "from": 17
-      },
-      {
-        "text": "BELL",
-        "from": 30
-      },
-      {
-        "text": "AT TRAINING?",
-        "from": 36
-      }
-    ]
-  },
-  {
-    "frames": 105,
-    "effect": "pulse",
-    "line": "She rang it without touching the outside.",
-    "words": [
-      {
-        "text": "SHE",
-        "from": 0
-      },
-      {
-        "text": "RANG",
-        "from": 6
-      },
-      {
-        "text": "IT WITHOUT",
-        "from": 15
-      },
-      {
-        "text": "TOUCHING",
-        "from": 28
-      },
-      {
-        "text": "THE OUTSIDE.",
-        "from": 41
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "barrier",
-    "line": "The wall stops the glove.",
-    "words": [
-      {
-        "text": "THE",
-        "from": 0
-      },
-      {
-        "text": "WALL STOPS",
-        "from": 9
-      },
-      {
-        "text": "THE GLOVE.",
-        "from": 25
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "pulse",
-    "line": "But the pulse starts inside.",
-    "words": [
-      {
-        "text": "BUT THE",
-        "from": 0
-      },
-      {
-        "text": "PULSE",
-        "from": 5
-      },
-      {
-        "text": "STARTS",
-        "from": 15
-      },
-      {
-        "text": "INSIDE.",
-        "from": 26
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "pulse",
-    "line": "Watch his collar.",
-    "words": [
-      {
-        "text": "WATCH",
-        "from": 0
-      },
-      {
-        "text": "HIS COLLAR.",
-        "from": 8
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "crack",
-    "line": "That moved. First point to Nicks!",
-    "words": [
-      {
-        "text": "THAT MOVED.",
-        "from": 0
-      },
-      {
-        "text": "FIRST",
-        "from": 35
-      },
-      {
-        "text": "POINT",
-        "from": 43
-      },
-      {
-        "text": "TO NYX!",
-        "from": 51
-      }
-    ]
-  },
-  {
-    "frames": 105,
-    "effect": "draw",
-    "line": "Now both hands come out.",
-    "words": [
-      {
-        "text": "NOW",
-        "from": 0
-      },
-      {
-        "text": "BOTH",
-        "from": 7
-      },
-      {
-        "text": "HANDS",
-        "from": 16
-      },
-      {
-        "text": "COME",
-        "from": 24
-      },
-      {
-        "text": "OUT.",
-        "from": 34
-      }
-    ]
-  },
-  {
-    "frames": 105,
-    "effect": "rush",
-    "line": "Kai catches the next wave. One each.",
-    "words": [
-      {
-        "text": "KAI CATCHES",
-        "from": 0
-      },
-      {
-        "text": "THE NEXT",
-        "from": 23
-      },
-      {
-        "text": "WAVE.",
-        "from": 37
-      },
-      {
-        "text": "ONE",
-        "from": 66
-      },
-      {
-        "text": "EACH.",
-        "from": 74
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "charge",
-    "line": "Red pulls the air inward.",
-    "words": [
-      {
-        "text": "RED",
-        "from": 0
-      },
-      {
-        "text": "PULLS",
-        "from": 7
-      },
-      {
-        "text": "THE AIR",
-        "from": 18
-      },
-      {
-        "text": "INWARD.",
-        "from": 30
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "charge",
-    "line": "Blue pushes it back out.",
-    "words": [
-      {
-        "text": "BLUE PUSHES",
-        "from": 0
-      },
-      {
-        "text": "IT BACK",
-        "from": 17
-      },
-      {
-        "text": "OUT.",
-        "from": 29
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "fusion",
-    "line": "Bring them together. What happens?",
-    "words": [
-      {
-        "text": "BRING",
-        "from": 0
-      },
-      {
-        "text": "THEM",
-        "from": 7
-      },
-      {
-        "text": "TOGETHER.",
-        "from": 13
-      },
-      {
-        "text": "WHAT HAPPENS?",
-        "from": 47
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "blast",
-    "line": "One purple blast splits the field!",
-    "words": [
-      {
-        "text": "ONE PURPLE",
-        "from": 0
-      },
-      {
-        "text": "BLAST",
-        "from": 15
-      },
-      {
-        "text": "SPLITS",
-        "from": 27
-      },
-      {
-        "text": "THE FIELD!",
-        "from": 40
-      }
-    ]
-  },
-  {
-    "frames": 105,
-    "effect": "rubble",
-    "line": "Straight through three pillars. Kai leads by one.",
-    "words": [
-      {
-        "text": "STRAIGHT",
-        "from": 0
-      },
-      {
-        "text": "THROUGH",
-        "from": 14
-      },
-      {
-        "text": "THREE",
-        "from": 21
-      },
-      {
-        "text": "PILLARS.",
-        "from": 30
-      },
-      {
-        "text": "KAI LEADS",
-        "from": 60
-      },
-      {
-        "text": "BY ONE.",
-        "from": 77
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "steam",
-    "line": "Nicks is still standing.",
-    "words": [
-      {
-        "text": "NYX",
-        "from": 0
-      },
-      {
-        "text": "IS STILL",
-        "from": 8
-      },
-      {
-        "text": "STANDING.",
-        "from": 21
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "rush",
-    "line": "But that steam is running out.",
-    "words": [
-      {
-        "text": "BUT THAT",
-        "from": 0
       },
       {
         "text": "STEAM",
         "from": 11
       },
       {
-        "text": "IS RUNNING",
-        "from": 24
+        "text": "ROLLING",
+        "from": 21
       },
       {
-        "text": "OUT.",
+        "text": "OFF",
+        "from": 31
+      },
+      {
+        "text": "HIM.",
         "from": 39
       }
     ]
   },
   {
     "frames": 90,
-    "effect": "crack",
-    "line": "She catches his wrist. Two each!",
+    "effect": "rush",
+    "line": "He opens with a hundred punches.",
     "words": [
       {
-        "text": "SHE",
+        "text": "HE OPENS",
         "from": 0
       },
       {
-        "text": "CATCHES",
-        "from": 6
+        "text": "WITH A",
+        "from": 16
       },
       {
-        "text": "HIS",
-        "from": 23
+        "text": "HUNDRED",
+        "from": 22
       },
       {
-        "text": "WRIST.",
-        "from": 29
+        "text": "PUNCHES.",
+        "from": 34
+      }
+    ]
+  },
+  {
+    "frames": 60,
+    "effect": "barrier",
+    "line": "Watch the last one.",
+    "words": [
+      {
+        "text": "WATCH",
+        "from": 0
       },
       {
-        "text": "TWO EACH!",
-        "from": 58
+        "text": "THE LAST",
+        "from": 9
+      },
+      {
+        "text": "ONE.",
+        "from": 22
       }
     ]
   },
   {
     "frames": 90,
-    "effect": "charge",
-    "line": "Kai starts the sign for his domain.",
+    "effect": "barrier",
+    "line": "It stops an inch from his face.",
     "words": [
       {
-        "text": "KAI",
+        "text": "IT STOPS",
         "from": 0
       },
       {
-        "text": "STARTS",
-        "from": 7
+        "text": "AN INCH",
+        "from": 16
       },
       {
-        "text": "THE SIGN",
+        "text": "FROM",
+        "from": 25
+      },
+      {
+        "text": "HIS",
+        "from": 31
+      },
+      {
+        "text": "FACE.",
+        "from": 37
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "none",
+    "line": "Go-Joe still has both hands in his pockets.",
+    "words": [
+      {
+        "text": "GOJO",
+        "from": 0
+      },
+      {
+        "text": "STILL",
+        "from": 14
+      },
+      {
+        "text": "HAS",
         "from": 22
       },
       {
-        "text": "FOR HIS",
-        "from": 34
+        "text": "BOTH",
+        "from": 30
       },
       {
-        "text": "DOMAIN.",
+        "text": "HANDS",
+        "from": 38
+      },
+      {
+        "text": "IN HIS",
+        "from": 46
+      },
+      {
+        "text": "POCKETS.",
+        "from": 54
+      }
+    ]
+  },
+  {
+    "frames": 60,
+    "effect": "charge",
+    "line": "One flick. Reversal Red!",
+    "words": [
+      {
+        "text": "ONE",
+        "from": 0
+      },
+      {
+        "text": "FLICK.",
+        "from": 6
+      },
+      {
+        "text": "REVERSAL",
+        "from": 32
+      },
+      {
+        "text": "RED!",
         "from": 46
       }
     ]
   },
   {
     "frames": 90,
-    "effect": "draw",
-    "line": "She's seen those fingers move before.",
+    "effect": "crack",
+    "line": "Loo-fee goes flying across the field.",
     "words": [
       {
-        "text": "SHE'S",
+        "text": "LUFFY",
         "from": 0
-      },
-      {
-        "text": "SEEN",
-        "from": 7
-      },
-      {
-        "text": "THOSE",
-        "from": 16
-      },
-      {
-        "text": "FINGERS",
-        "from": 22
-      },
-      {
-        "text": "MOVE",
-        "from": 33
-      },
-      {
-        "text": "BEFORE.",
-        "from": 40
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "barrier",
-    "line": "One more finger and it closes.",
-    "words": [
-      {
-        "text": "ONE",
-        "from": 0
-      },
-      {
-        "text": "MORE",
-        "from": 6
-      },
-      {
-        "text": "FINGER",
-        "from": 12
-      },
-      {
-        "text": "AND IT",
-        "from": 26
-      },
-      {
-        "text": "CLOSES.",
-        "from": 31
-      }
-    ]
-  },
-  {
-    "frames": 105,
-    "effect": "rush",
-    "line": "She grabs his hand before the seal can form.",
-    "words": [
-      {
-        "text": "SHE",
-        "from": 0
-      },
-      {
-        "text": "GRABS",
-        "from": 6
-      },
-      {
-        "text": "HIS HAND",
-        "from": 20
-      },
-      {
-        "text": "BEFORE",
-        "from": 32
-      },
-      {
-        "text": "THE SEAL",
-        "from": 41
-      },
-      {
-        "text": "CAN",
-        "from": 54
-      },
-      {
-        "text": "FORM.",
-        "from": 60
-      }
-    ]
-  },
-  {
-    "frames": 105,
-    "effect": "fusion",
-    "line": "All that steam goes into one giant fist.",
-    "words": [
-      {
-        "text": "ALL",
-        "from": 0
-      },
-      {
-        "text": "THAT STEAM",
-        "from": 6
       },
       {
         "text": "GOES",
-        "from": 21
+        "from": 10
       },
       {
-        "text": "INTO",
-        "from": 28
-      },
-      {
-        "text": "ONE",
-        "from": 34
-      },
-      {
-        "text": "GIANT",
-        "from": 43
-      },
-      {
-        "text": "FIST.",
-        "from": 53
-      }
-    ]
-  },
-  {
-    "frames": 75,
-    "effect": "drop",
-    "line": "It comes straight down!",
-    "words": [
-      {
-        "text": "IT COMES",
-        "from": 0
-      },
-      {
-        "text": "STRAIGHT",
-        "from": 12
-      },
-      {
-        "text": "DOWN!",
-        "from": 24
-      }
-    ]
-  },
-  {
-    "frames": 90,
-    "effect": "crack",
-    "line": "Kai skips across the rocks.",
-    "words": [
-      {
-        "text": "KAI SKIPS",
-        "from": 0
+        "text": "FLYING",
+        "from": 18
       },
       {
         "text": "ACROSS",
-        "from": 17
+        "from": 28
       },
       {
-        "text": "THE ROCKS.",
-        "from": 30
+        "text": "THE FIELD.",
+        "from": 41
+      }
+    ]
+  },
+  {
+    "frames": 60,
+    "effect": "steam",
+    "line": "And he lands laughing.",
+    "words": [
+      {
+        "text": "AND HE",
+        "from": 0
+      },
+      {
+        "text": "LANDS",
+        "from": 8
+      },
+      {
+        "text": "LAUGHING.",
+        "from": 20
       }
     ]
   },
   {
     "frames": 90,
     "effect": "steam",
-    "line": "Nicks wins, three to two!",
+    "line": "Why? He's figured something out.",
     "words": [
       {
-        "text": "NYX",
+        "text": "WHY?",
+        "from": 0
+      },
+      {
+        "text": "HE'S",
+        "from": 24
+      },
+      {
+        "text": "FIGURED",
+        "from": 30
+      },
+      {
+        "text": "SOMETHING",
+        "from": 39
+      },
+      {
+        "text": "OUT.",
+        "from": 51
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "barrier",
+    "line": "A normal punch needs contact.",
+    "words": [
+      {
+        "text": "A NORMAL",
+        "from": 0
+      },
+      {
+        "text": "PUNCH",
+        "from": 13
+      },
+      {
+        "text": "NEEDS",
+        "from": 27
+      },
+      {
+        "text": "CONTACT.",
+        "from": 35
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "pulse",
+    "line": "Ree-oh sends the force inside.",
+    "words": [
+      {
+        "text": "RYUO",
+        "from": 0
+      },
+      {
+        "text": "SENDS",
+        "from": 11
+      },
+      {
+        "text": "THE FORCE",
+        "from": 22
+      },
+      {
+        "text": "INSIDE.",
+        "from": 38
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "crack",
+    "line": "Remember how he got past Kai-doe's scales?",
+    "words": [
+      {
+        "text": "REMEMBER",
+        "from": 0
+      },
+      {
+        "text": "HOW HE",
+        "from": 12
+      },
+      {
+        "text": "GOT",
+        "from": 22
+      },
+      {
+        "text": "PAST",
+        "from": 28
+      },
+      {
+        "text": "KAIDO'S",
+        "from": 40
+      },
+      {
+        "text": "SCALES?",
+        "from": 54
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "barrier",
+    "line": "Now watch that gap again.",
+    "words": [
+      {
+        "text": "NOW",
+        "from": 0
+      },
+      {
+        "text": "WATCH",
+        "from": 6
+      },
+      {
+        "text": "THAT GAP",
+        "from": 16
+      },
+      {
+        "text": "AGAIN.",
+        "from": 29
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "pulse",
+    "line": "The fist stops. The shock doesn't.",
+    "words": [
+      {
+        "text": "THE FIST",
+        "from": 0
+      },
+      {
+        "text": "STOPS.",
+        "from": 12
+      },
+      {
+        "text": "THE SHOCK",
+        "from": 46
+      },
+      {
+        "text": "DOESN'T.",
+        "from": 58
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "crack",
+    "line": "For once, Go-Joe takes a hit.",
+    "words": [
+      {
+        "text": "FOR",
+        "from": 0
+      },
+      {
+        "text": "ONCE,",
+        "from": 6
+      },
+      {
+        "text": "GOJO",
+        "from": 28
+      },
+      {
+        "text": "TAKES",
+        "from": 40
+      },
+      {
+        "text": "A HIT.",
+        "from": 50
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "draw",
+    "line": "Now the hands come out.",
+    "words": [
+      {
+        "text": "NOW",
+        "from": 0
+      },
+      {
+        "text": "THE HANDS",
+        "from": 7
+      },
+      {
+        "text": "COME",
+        "from": 20
+      },
+      {
+        "text": "OUT.",
+        "from": 29
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "charge",
+    "line": "Blue pulls. Red pushes.",
+    "words": [
+      {
+        "text": "BLUE",
+        "from": 0
+      },
+      {
+        "text": "PULLS.",
+        "from": 6
+      },
+      {
+        "text": "RED",
+        "from": 35
+      },
+      {
+        "text": "PUSHES.",
+        "from": 41
+      }
+    ]
+  },
+  {
+    "frames": 60,
+    "effect": "fusion",
+    "line": "Together? Hollow Purple!",
+    "words": [
+      {
+        "text": "TOGETHER?",
+        "from": 0
+      },
+      {
+        "text": "HOLLOW",
+        "from": 31
+      },
+      {
+        "text": "PURPLE!",
+        "from": 37
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "blast",
+    "line": "Loo-fee ducks under the blast.",
+    "words": [
+      {
+        "text": "LUFFY",
+        "from": 0
+      },
+      {
+        "text": "DUCKS",
+        "from": 12
+      },
+      {
+        "text": "UNDER",
+        "from": 21
+      },
+      {
+        "text": "THE BLAST.",
+        "from": 29
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "rubble",
+    "line": "It drills straight through three pillars.",
+    "words": [
+      {
+        "text": "IT DRILLS",
+        "from": 0
+      },
+      {
+        "text": "STRAIGHT",
+        "from": 14
+      },
+      {
+        "text": "THROUGH",
+        "from": 27
+      },
+      {
+        "text": "THREE",
+        "from": 35
+      },
+      {
+        "text": "PILLARS.",
+        "from": 44
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "steam",
+    "line": "But Gear Five is running out.",
+    "words": [
+      {
+        "text": "BUT GEAR",
+        "from": 0
+      },
+      {
+        "text": "FIVE",
+        "from": 9
+      },
+      {
+        "text": "IS RUNNING",
+        "from": 20
+      },
+      {
+        "text": "OUT.",
+        "from": 35
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "charge",
+    "line": "Go-Joe raises two fingers.",
+    "words": [
+      {
+        "text": "GOJO",
+        "from": 0
+      },
+      {
+        "text": "RAISES",
+        "from": 9
+      },
+      {
+        "text": "TWO",
+        "from": 28
+      },
+      {
+        "text": "FINGERS.",
+        "from": 34
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "barrier",
+    "line": "One more second and the domain opens.",
+    "words": [
+      {
+        "text": "ONE MORE",
+        "from": 0
+      },
+      {
+        "text": "SECOND",
+        "from": 12
+      },
+      {
+        "text": "AND THE",
+        "from": 26
+      },
+      {
+        "text": "DOMAIN",
+        "from": 33
+      },
+      {
+        "text": "OPENS.",
+        "from": 45
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "pulse",
+    "line": "Loo-fee sees that second before it happens.",
+    "words": [
+      {
+        "text": "LUFFY",
+        "from": 0
+      },
+      {
+        "text": "SEES",
+        "from": 11
+      },
+      {
+        "text": "THAT",
+        "from": 23
+      },
+      {
+        "text": "SECOND",
+        "from": 29
+      },
+      {
+        "text": "BEFORE",
+        "from": 39
+      },
+      {
+        "text": "IT HAPPENS.",
+        "from": 48
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "rush",
+    "line": "He grabs the wrist and pulls.",
+    "words": [
+      {
+        "text": "HE GRABS",
+        "from": 0
+      },
+      {
+        "text": "THE WRIST",
+        "from": 14
+      },
+      {
+        "text": "AND PULLS.",
+        "from": 26
+      }
+    ]
+  },
+  {
+    "frames": 60,
+    "effect": "draw",
+    "line": "No sign. No domain.",
+    "words": [
+      {
+        "text": "NO SIGN.",
+        "from": 0
+      },
+      {
+        "text": "NO",
+        "from": 32
+      },
+      {
+        "text": "DOMAIN.",
+        "from": 38
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "charge",
+    "line": "Look up. That's his other fist!",
+    "words": [
+      {
+        "text": "LOOK",
+        "from": 0
+      },
+      {
+        "text": "UP.",
+        "from": 7
+      },
+      {
+        "text": "THAT'S",
+        "from": 31
+      },
+      {
+        "text": "HIS",
+        "from": 40
+      },
+      {
+        "text": "OTHER",
+        "from": 46
+      },
+      {
+        "text": "FIST!",
+        "from": 53
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "drop",
+    "line": "Budge-rung Gun!",
+    "words": [
+      {
+        "text": "BAJRANG",
+        "from": 0
+      },
+      {
+        "text": "GUN!",
+        "from": 14
+      }
+    ]
+  },
+  {
+    "frames": 60,
+    "effect": "crack",
+    "line": "Go-Joe skips across the rocks.",
+    "words": [
+      {
+        "text": "GOJO",
+        "from": 0
+      },
+      {
+        "text": "SKIPS",
+        "from": 12
+      },
+      {
+        "text": "ACROSS",
+        "from": 22
+      },
+      {
+        "text": "THE ROCKS.",
+        "from": 34
+      }
+    ]
+  },
+  {
+    "frames": 90,
+    "effect": "steam",
+    "line": "Loo-fee wins, still laughing!",
+    "words": [
+      {
+        "text": "LUFFY",
         "from": 0
       },
       {
         "text": "WINS,",
-        "from": 8
+        "from": 9
       },
       {
-        "text": "THREE",
-        "from": 29
+        "text": "STILL",
+        "from": 30
       },
       {
-        "text": "TO TWO!",
-        "from": 36
+        "text": "LAUGHING!",
+        "from": 39
       }
     ]
   }

@@ -103,6 +103,7 @@ def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     decoder = Decoder(loglevel="ERROR")
     cues = []
+    stems = {"narration": [], "effects": []}
     for index, shot in enumerate(shots):
         line = shot.get("ttsText", shot["narration"])
         if not shot["narration"].strip() or not line.strip():
@@ -110,7 +111,10 @@ def main():
         samples = shot["frames"] * RATE // FPS
         vocal = speech(voice, line, samples)
         words = captions(decoder, vocal, shot["narration"], line)
-        mix = vocal + effects(shot, index, samples)
+        fx = effects(shot, index, samples)
+        stems["narration"].append(vocal)
+        stems["effects"].append(fx)
+        mix = vocal + fx
         mix[:72] *= np.linspace(0, 1, 72)
         mix[-480:] *= np.linspace(1, 0, 480)
         mix *= min(1, 0.88 / np.max(abs(mix)))
@@ -119,6 +123,11 @@ def main():
             wav.writeframes((mix * 32767).astype("<i2").tobytes())
         print(index, line)
         cues.append(dict(frames=shot["frames"], effect=shot["effect"], line=line, words=words))
+    Path("out").mkdir(exist_ok=True)
+    for name, chunks in stems.items():
+        with wave.open(f"out/{name}.wav", "wb") as wav:
+            wav.setparams((1, 2, RATE, 0, "NONE", "NONE"))
+            wav.writeframes((np.concatenate(chunks).clip(-1, 1) * 32767).astype("<i2").tobytes())
     Path("src/cues.json").write_text(json.dumps(cues, indent=2) + "\n")
 
 
